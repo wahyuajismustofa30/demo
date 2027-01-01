@@ -2,40 +2,51 @@
 
 ## Tujuan
 Repo ini tempat pengembangan SEMENTARA. Hasil akhir dipindahkan dan
-di-deploy dari repo lain. Kerjakan satu proyek website dalam satu waktu.
+di-deploy dari repo lain. Satu proyek dalam satu waktu.
+Catat nama proyek, status, dan repo tujuan di `README.md`.
 
 ## Preview
-- URL: https://demo.dekeku.my.id/ (GitHub Pages, branch `main`, folder root)
+- https://demo.dekeku.my.id/ (GitHub Pages, branch `main`, folder root)
 - Push ke `main` langsung mengubah preview.
 
-## Teknologi
-- Default HTML, CSS, JavaScript biasa. Preview hanya mendukung file statis.
-- Jika proyek butuh backend atau build tool, jelaskan dan minta persetujuan.
+## Aturan perubahan
+- Kerjakan hanya yang diminta, periksa file terkait lebih dulu, dan
+  jangan menulis ulang tanpa perlu.
+- Jangan menentukan nama atau merek secara sepihak.
+- Default HTML, CSS, JavaScript biasa (preview hanya file statis).
+  Framework, build tool, dependensi, atau backend perlu persetujuan.
+- Tampilan responsif, HTML semantik, label jelas, dan bisa dipakai
+  dengan keyboard dengan fokus terlihat.
 
 ## Agar mudah dipindahkan
-- Gunakan path relatif untuk aset dan tautan internal.
-- Jangan menulis domain demo atau URL repo ini di dalam kode website.
-- `CNAME` dan `AGENTS.md` milik repo ini, jangan ikut dipindahkan.
-- Catat dependensi dan kebutuhan konfigurasi di `README.md`.
+- Gunakan path relatif.
+- Jangan menulis domain demo atau URL repo ini di kode website.
 
 ## Keamanan
-- Repo dan preview bersifat publik. Dilarang memasukkan password, token,
-  API key, atau data pribadi/klien. Gunakan data contoh.
+- Repo dan preview bersifat publik. Anggap semua file, termasuk
+  `AGENTS.md` dan `README.md`, bisa dibaca siapa saja.
+- Jangan masukkan rahasia atau data pribadi/klien.
+- Jika rahasia telanjur ter-commit, segera laporkan agar dicabut/diganti.
 - Pasang `<meta name="robots" content="noindex">` di setiap halaman.
+  Ini tidak membuat halaman menjadi privat.
 - Jangan ubah `CNAME` atau pengaturan Pages tanpa persetujuan.
 
-## Alur kerja
-1. Periksa file terkait, lalu kerjakan hanya yang diminta.
-2. Uji interaksi, tampilan ponsel dan desktop, serta akses keyboard.
-3. Pakai pesan commit yang menjelaskan perubahan.
-4. Verifikasi preview. Jangan nyatakan berhasil sebelum diperiksa.
-5. Laporkan file yang berubah, hasil uji, dan status preview.
+## Git dan verifikasi
+- Ambil perubahan terbaru sebelum bekerja.
+- Commit dan push ke `main` hanya jika diminta pemilik.
+- Jangan force push. Tulis pesan commit yang jelas.
+- Uji interaksi serta tampilan ponsel dan desktop.
+- Setelah push, periksa preview. Jika belum bisa diperiksa, katakan
+  begitu; jangan menyatakan deployment berhasil.
+- Laporkan file yang berubah, hasil uji, dan status preview.
 
-## Saat dipindahkan ke repo tujuan
-- Salin hanya file website.
-- Hapus `noindex`, sesuaikan domain, metadata, dan tautan.
+## Pindah ke repo tujuan
+- Jangan salin `.git`, `CNAME`, dan `AGENTS.md`.
+- Hapus `noindex`, sesuaikan domain, metadata, `README.md`, dan tautan.
 - Uji ulang di URL tujuan.
 
-## Mengganti proyek
-Kosongkan repo hanya atas persetujuan pemilik, setelah hasil lama
-dipastikan sudah dipindahkan.
+## Ganti proyek
+- Hanya atas persetujuan pemilik, setelah hasil lama terbukti berjalan
+  di repo tujuan.
+- Beri tag pada versi terakhir dan push tag tersebut, lalu hapus file
+  proyek saja. Pertahankan `CNAME` dan `AGENTS.md`.
