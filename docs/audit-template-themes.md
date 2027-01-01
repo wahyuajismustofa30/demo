@@ -2,55 +2,87 @@
 
 - **Repository:** `wahyuajismustofa30/demo`
 - **Branch:** `main`
-- **Commit yang diaudit:** `c90d5d37eaa4a2b6e2ac32e2bd930b9e8491271d`
+- **Commit yang diaudit:** `6d77c941019ad41eed9ea3165e804ddc0b340d17`
 - **Tanggal audit:** 2 Januari 2027
-- **Jenis audit:** pemeriksaan statis repository; bukan pengujian browser.
+- **Jenis audit:** pemeriksaan statis seluruh halaman HTML; bukan pengujian browser.
 
 ## Ringkasan inventaris
 
-Ditemukan 130 halaman masuk template:
-
-| Kelompok | Jumlah |
+| Kelompok | Jumlah halaman |
 |---|---:|
 | Khitan / Standar | 56 |
 | Pernikahan / Standar | 61 |
 | Pernikahan / Premium | 13 |
 | **Total** | **130** |
 
-Pemeriksaan katalog menunjukkan seluruh 130 entri pada `data/produk.json` memiliki pasangan halaman `index.html` di folder template. Tidak ditemukan entri katalog yang menunjuk ke folder template yang tidak ada.
+Seluruh 130 entri katalog pada `data/produk.json` memiliki pasangan halaman `index.html` pada folder template.
 
-## Pemeriksaan yang dilakukan
+## Cakupan pemeriksaan
 
-1. Membaca instruksi repository sebelum audit.
-2. Memeriksa struktur tree repository dan inventaris file HTML, CSS, serta JavaScript di folder `template/`.
-3. Memeriksa kecocokan 130 entri katalog dengan halaman template lokal.
-4. Memeriksa referensi lokal `src` dan `href` pada 39 halaman HTML pertama untuk mencari target file yang tidak ada. Tidak ditemukan target lokal yang hilang pada sampel tersebut.
-5. Memeriksa beberapa contoh template dari kelompok khitan, pernikahan standar, dan premium beserta pola dependensi bersama.
+1. Membaca `README.md` dan `AGENTS.md`.
+2. Memeriksa inventaris file di folder `template/`.
+3. Memeriksa 130 halaman `index.html` satu per satu.
+4. Memeriksa atribut lokal `src` dan `href` serta mencocokkannya dengan file di repository.
+5. Meninjau referensi yang tidak dapat dipastikan otomatis dan membedakan temuan nyata dari komentar HTML.
 
-## Catatan error
+Pemeriksaan ini tidak menjalankan semua tema di browser dan belum memvalidasi seluruh isi CSS/JavaScript.
 
-### Error terkonfirmasi
+## Temuan error dan potensi masalah
 
-Belum ada error yang dapat dikonfirmasi dari pemeriksaan statis yang telah dilakukan.
+### 1. File CSS bersama tidak tersedia — terkonfirmasi
 
-### Belum terverifikasi
+Tujuh tema premium memanggil dua file yang tidak ada di repository:
 
-- Referensi lokal `src` dan `href` pada 91 halaman HTML lainnya belum diperiksa satu per satu.
-- Sintaks dan runtime seluruh 152 file CSS dan 72 file JavaScript belum diuji.
-- Tampilan visual, responsivitas, navigasi, audio, animasi, formulir, dan interaksi tiap tema belum diuji di browser.
-- Aset eksternal (misalnya gambar atau font yang di-host di luar repository) belum diuji ketersediaan dan responsnya.
-- Belum ada pengujian otomatis browser untuk seluruh 130 tema.
+- `/assets/css/universal.css`
+- `/assets/css/global.css`
 
-Status **belum terverifikasi** tidak berarti ditemukan error. Ini adalah pekerjaan pemeriksaan lanjutan yang masih diperlukan sebelum seluruh tema dapat dinyatakan lolos.
+Tema terdampak:
 
-## Kesimpulan
+- Pernikahan Premium — `aisyah-farhan`
+- Pernikahan Premium — `alia-johan`
+- Pernikahan Premium — `amira-hilmi`
+- Pernikahan Premium — `anya-jordi`
+- Pernikahan Premium — `laras-rafi`
+- Pernikahan Premium — `nadya-fathan`
+- Pernikahan Premium — `zahra-naufal`
 
-Secara struktur katalog, 130 entri terhubung ke halaman template lokal. Pemeriksaan referensi lokal pada sampel 39 halaman tidak menemukan file target yang hilang. Belum cukup bukti untuk menyatakan semua tema bebas error karena pemeriksaan referensi seluruh halaman dan pengujian runtime/browser belum selesai.
+Dampak: browser akan menerima 404 untuk stylesheet tersebut. Sebagian gaya bersama pada tema-tema ini berpotensi tidak tampil. File CSS tema masing-masing tetap tersedia; besarnya dampak visual perlu diuji di browser.
 
-## Tindak lanjut
+### 2. Tautan placeholder menuju root — perlu ditinjau
 
-1. Periksa referensi lokal pada seluruh halaman HTML yang belum diperiksa.
-2. Validasi sintaks JavaScript dan CSS seluruh tema.
-3. Uji setiap tema di browser, termasuk ukuran layar ponsel dan desktop.
-4. Catat setiap error terkonfirmasi dengan nama tema, file, gejala, dan langkah reproduksi.
-5. Perbarui dokumen ini setelah pemeriksaan lanjutan; jangan mengubah template sebelum error dapat direproduksi.
+Pada `template/pernikahan/premium/bulan-bintang/index.html), ditemukan tiga tautan `href="/"`:
+
+- Baris 1041 — tombol `add-to-calendar`
+- Baris 1217 — tautan `event-link`
+- Baris 1353 — tautan `event-link`
+
+Ketiganya mengarah ke root website, bukan URL fungsi atau tujuan acara yang spesifik. Ini berpotensi menjadi tautan placeholder yang tidak berfungsi sesuai label. Perlu diperiksa di browser dan ditentukan URL yang benar sebelum diperbaiki.
+
+## Hasil pemeriksaan referensi HTML
+
+- 130 dari 130 halaman HTML telah diperiksa.
+- Tujuh halaman premium memiliki referensi ke dua stylesheet bersama yang hilang.
+- Satu halaman premium memiliki tiga tautan root yang perlu ditinjau.
+- Referensi eksternal tidak dihitung sebagai file lokal dan belum diuji ketersediaannya.
+- Komentar HTML yang berisi contoh path tidak dianggap sebagai pemanggilan aset aktif.
+
+Tidak ditemukan target lokal hilang pada halaman lain dari pemeriksaan atribut `src` dan `href` yang dilakukan.
+
+## Belum diuji
+
+- Validitas sintaks dan hasil render seluruh 152 file CSS.
+- Validitas sintaks dan runtime seluruh 72 file JavaScript.
+- URL aset eksternal seperti gambar, font, CDN, dan layanan pihak ketiga.
+- Tampilan visual dan responsivitas 130 tema pada ponsel maupun desktop.
+- Fungsi audio, animasi, navigasi, formulir, RSVP, kalender, peta, dan tombol interaktif.
+- Console error dan network error saat tema dijalankan.
+
+Karena itu, hasil audit ini **belum dapat digunakan untuk menyatakan semua tema bebas error**.
+
+## Rekomendasi tindak lanjut
+
+1. Pulihkan atau sesuaikan dua stylesheet bersama untuk tujuh tema premium. Jangan membuat stylesheet pengganti sebelum sumber dan isi yang benar diperiksa.
+2. Periksa tiga tautan root pada tema `bulan-bintang` dan pastikan perilaku yang diinginkan.
+3. Validasi CSS dan JavaScript, lalu uji seluruh tema di browser.
+4. Catat error runtime berdasarkan nama tema, file, gejala, dan langkah reproduksi.
+5. Jangan mengubah file template sebelum sumber error dan perbaikannya jelas.
