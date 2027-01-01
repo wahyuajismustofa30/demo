@@ -43,11 +43,11 @@ Dengan demikian, keenam halaman tidak lagi memerlukan CDN jsDelivr untuk dua sty
 
 `assets/js/core/initConfig.js` meminta `/config.json` dari origin website. File `config.json` tidak ditemukan di branch `main`.
 
-Fungsi tersebut menampilkan pesan konfigurasi gagal dan mengembalikan `null` ketika file tidak tersedia. Modul `assets/js/dekeku.js` kemudian menggunakan properti `_dekeku.repo` pada proses inisialisasi lain.
+Fungsi tersebut menampilkan pesan konfigurasi gagal dan mengembalikan `null` ketika file tidak tersedia. Pada jalur modul lama, `assets/js/dekeku.js` memanggil `initConfig()` lalu `assets/js/core/gtag.js` membaca `_dekeku.repo.googleAnalitik` tanpa pemeriksaan null. Jika konfigurasi tidak tersedia dan jalur tersebut dijalankan, inisialisasi analitik berpotensi melempar error.
 
-**Dampak potensial:** modul lama yang memakai alur inisialisasi ini dapat gagal berjalan pada preview atau domain lain jika file konfigurasi memang tidak disediakan oleh mekanisme eksternal.
+**Status pemakaian pada website utama demo:** pencarian referensi HTML menemukan halaman utama memuat `js/main.js`, sedangkan modul lama berada pada `assets/js/main.js` dan mengimpor `assets/js/dekeku.js`. Pencarian tidak menemukan pemanggilan `assets/js/main.js`, `assets/js/dekeku.js`, `assets/js/dekeku-standalone.js`, atau `assets/js/dekekuVar.js` dari halaman website utama. Template khitan yang ditemukan memuat `assets/js/khitan-1.js`, bukan modul runtime DEKEKU lama tersebut.
 
-**Catatan:** belum dipastikan apakah halaman aktif saat ini memuat modul tersebut. Perlu telusuri pemanggil modul sebelum menyimpulkan dampak ke seluruh website.
+**Kesimpulan sementara:** risiko `config.json` dan API produksi berlaku jika modul lama dipakai oleh halaman lain atau diaktifkan kemudian; belum ada bukti statis bahwa modul tersebut dipanggil oleh halaman website utama demo saat ini. Pencarian GitHub adalah pemeriksaan referensi kode, bukan uji runtime browser.
 
 ### 1.3 Google Apps Script menerima data formulir
 
@@ -66,11 +66,13 @@ Kode lama menggunakan:
 - API produksi: `https://api.dekeku.my.id`
 - API lokal: `http://127.0.0.1:8787`
 
-Referensi ditemukan pada `assets/js/dekeku.js`, `assets/js/utils/getEnvironment.js`, dan bundle `assets/js/dekeku-standalone.js`.
+Referensi ditemukan pada `assets/js/dekeku.js`, `assets/js/utils/getEnvironment.js`, dan bundle `assets/js/dekeku-standalone.js`. `assets/js/dekeku.js` dan bundle menentukan mode pengembangan hanya untuk hostname `localhost` dan `127.0.0.1`; hostname preview akan dipetakan ke API produksi jika modul itu dijalankan. `getEnvironment.js` juga memiliki hostname ngrok sebagai pengembangan, tetapi tetap mengarahkan hostname lain ke API produksi.
 
-API dipakai oleh beberapa modul data, sesi pengguna, dan operasi repository. Kode pemilih lingkungan saat ini mengarahkan hostname selain daftar host pengembangan ke API produksi.
+Modul tersebut menyediakan akses data, sesi pengguna, dan operasi repository. Contohnya, modul form dan commit menggunakan `_dekeku.urlApi` untuk request POST.
 
-**Risiko:** preview demo dapat berkomunikasi dengan API produksi jika modul terkait dijalankan. Ini berpotensi mencampurkan data uji dan data produksi.
+**Status pemakaian:** pencarian referensi halaman website utama tidak menemukan pemanggilan entrypoint lama (`assets/js/main.js`, `assets/js/dekeku.js`, `assets/js/dekeku-standalone.js`, atau `assets/js/dekekuVar.js`). Halaman utama saat ini memuat `js/main.js` yang berbeda. Karena itu, belum ada bukti statis bahwa preview website utama sedang mengirim request ke API produksi melalui modul ini.
+
+**Risiko bersyarat:** jika entrypoint lama digunakan oleh halaman lain atau diaktifkan kembali di preview, hostname demo akan memilih API produksi. Ini berpotensi mencampurkan data uji dan data produksi.
 
 **Saran:** sebelum modul lama diaktifkan di preview, tentukan endpoint khusus pengembangan dan pastikan tidak ada operasi tulis menuju API produksi.
 
@@ -125,8 +127,8 @@ File `universal.css` dan `global.css` sudah tersedia secara lokal di repository 
 ## 4. Rekomendasi urutan tindak lanjut
 
 1. Ganti referensi stylesheet CDN yang menunjuk commit tidak ditemukan dengan file lokal, setelah pemeriksaan visual.
-2. Telusuri halaman yang memuat `assets/js/dekeku.js` dan tentukan apakah `config.json` memang dibutuhkan atau modul tersebut sudah tidak dipakai.
-3. Pisahkan konfigurasi API preview dari API produksi sebelum mengaktifkan fungsi data atau operasi tulis.
+2. Pertahankan status modul runtime lama sebagai belum dipakai oleh website utama berdasarkan pencarian referensi statis; verifikasi ulang bila halaman baru mengimpor modul tersebut.
+3. Jika modul runtime lama akan diaktifkan kembali, sediakan konfigurasi runtime yang valid dan pisahkan endpoint API preview dari API produksi sebelum mengaktifkan fungsi data atau operasi tulis.
 4. Audit endpoint Google Apps Script dan alur RSVP; pastikan data contoh tidak tercampur dengan data pengguna.
 5. Pastikan Worker pembayaran benar-benar menggunakan sandbox dan tidak menimbulkan transaksi nyata.
 6. Ganti URL kalender HTTP menjadi HTTPS setelah daftar template dan parameter acara diverifikasi.
@@ -141,6 +143,7 @@ File `universal.css` dan `global.css` sudah tersedia secara lokal di repository 
 - Tidak dilakukan request yang menulis data RSVP, mengubah data repository, membuat pembayaran, atau mengirim pesan WhatsApp.
 - Belum dilakukan pengujian browser menyeluruh untuk seluruh 130 template.
 - Belum dipastikan status HTTP seluruh URL CDN, font, gambar, API, dan layanan pihak ketiga.
-- Tidak ada file website atau konfigurasi yang diubah selama audit ini.
+- Tidak ada file website atau konfigurasi runtime yang diubah selama audit ini.
+- Pencarian referensi statis tidak menemukan entrypoint runtime DEKEKU lama pada halaman website utama; hasil ini belum menggantikan uji browser/runtime.
 
 **Kesimpulan:** referensi dua stylesheet bersama pada enam template premium sudah dialihkan ke file lokal. Ketergantungan eksternal lain tetap perlu ditinjau, terutama konfigurasi `config.json` pada modul lama, kemungkinan preview mengarah ke API produksi, Google Apps Script, dan Worker pembayaran. Pengujian browser menyeluruh tetap diperlukan sebelum website dianggap siap untuk menggantikan situs produksi.
