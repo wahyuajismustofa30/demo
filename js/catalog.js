@@ -1,4 +1,4 @@
-import { formatRupiah, ADMIN_WHATSAPP } from "./shop-utils.js";
+import { ADMIN_WHATSAPP } from "./shop-utils.js";
 
 const grid = document.getElementById("product-grid");
 const searchInput = document.getElementById("catalog-search");
@@ -21,11 +21,9 @@ const node = (tag, className, value) => {
   return element;
 };
 
-function packagesFor(product, data) {
-  const lookup = new Map(data.paket.map((item) => [Number(item.id), item]));
-  return (Array.isArray(product.paket) ? product.paket : [])
-    .map((id) => lookup.get(Number(id)))
-    .filter((item) => item && Number.isFinite(Number(item.harga)) && Number(item.harga) >= 0);
+function localTemplatePath(product) {
+  const match = String(product.link_produk || "").match(/^https:\/\/[^/]+(\/template\/.+?\/?)(?:[?#].*)?$/i);
+  return match ? match[1].replace(/^\/+/, "").replace(/\/?$/, "/") : "";
 }
 
 function enrichProduct(product, data) {
@@ -35,7 +33,7 @@ function enrichProduct(product, data) {
     category: category.produk || "",
     event: category.acara || "",
     theme: category.tema || "",
-    packages: packagesFor(product, data)
+    previewPath: localTemplatePath(product)
   };
 }
 
@@ -55,20 +53,10 @@ function orderMessage(product) {
     `Produk: ${product.nama}`,
     `Kategori: ${product.category || "-"}`,
     `Acara: ${product.event || "-"}`,
-    `Tema: ${product.theme || "-"}`,
-    "",
-    "Pilihan paket:"
+    `Tema: ${product.theme || "-"}`
   ];
-  if (product.packages.length) {
-    product.packages.forEach((pack, index) => {
-      lines.push(`${index + 1}. ${pack.nama} — ${formatRupiah(Number(pack.harga))}`);
-    });
-    lines.push("", "Saya ingin memilih paket nomor: ");
-  } else {
-    lines.push("Mohon informasikan pilihan paket dan harganya.");
-  }
-  if (product.link_produk && /^https:\/\//i.test(product.link_produk)) {
-    lines.push("", `Preview: ${product.link_produk}`);
+  if (product.previewPath) {
+    lines.push("", `Preview: ${window.location.origin}/${product.previewPath}`);
   }
   lines.push("", "Mohon informasi proses pemesanan selanjutnya. Terima kasih.");
   return lines.join("\n");
@@ -117,13 +105,11 @@ function renderProducts() {
     const body = node("div", "shop-card-body");
     body.append(node("span", "shop-card-meta", [product.event, product.theme].filter(Boolean).join(" · ") || product.category));
     body.append(node("h3", "", product.nama));
-    const prices = product.packages.map((item) => Number(item.harga)).filter(Number.isFinite);
-    body.append(node("p", "shop-card-price", prices.length ? `Mulai ${formatRupiah(Math.min(...prices))}` : "Hubungi kami untuk harga"));
 
     const actions = node("div", "shop-card-actions");
-    if (product.link_produk && /^https:\/\//i.test(product.link_produk)) {
+    if (product.previewPath) {
       const preview = iconLink("Lihat preview produk", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Preview</span>');
-      preview.href = product.link_produk;
+      preview.href = `../${product.previewPath}`;
       preview.target = "_blank";
       preview.rel = "noopener noreferrer";
       actions.append(preview);
@@ -174,7 +160,7 @@ async function init() {
     const response = await fetch("../data/produk.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    if (!Array.isArray(data.produk) || !Array.isArray(data.kategori) || !Array.isArray(data.paket)) {
+    if (!Array.isArray(data.produk) || !Array.isArray(data.kategori)) {
       throw new Error("Struktur data katalog tidak valid.");
     }
     products = data.produk.map((item) => enrichProduct(item, data));
