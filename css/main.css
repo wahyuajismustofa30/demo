@@ -64,9 +64,7 @@ button, input, textarea, select { font: inherit; }
 .icon-button:focus-visible { outline-offset: 3px; }
 :root[data-theme="dark"] .brand img { filter: brightness(0) invert(1); }
 
-
 /* Accessibility and responsive foundation refinements. */
-html { scroll-padding-top: 88px; }
 body { min-width: 320px; }
 .skip-link {
   position: fixed;
