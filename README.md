@@ -4,7 +4,7 @@
 
 - **Nama proyek:** DEKEKU
 - **Status:** Dalam pengembangan sementara.
-- **Repository sumber:** [wahyuajismustofa30/proyek_ai](https://github.com/wahyuajismustofa30/proyek_ai/tree/main/projects/dekeku).
+- **Repository sumber:** [wahyuajismustofa30/dekeku](https://github.com/wahyuajismustofa30/dekeku).
 - **Repository tujuan akhir:** Belum ditentukan.
 
 Repository ini digunakan sebagai tempat pengembangan dan preview sementara. Hasil akhir akan dipindahkan dan di-deploy dari repository tujuan.
