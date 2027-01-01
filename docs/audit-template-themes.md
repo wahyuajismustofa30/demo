@@ -2,7 +2,7 @@
 
 - **Repository:** `wahyuajismustofa30/demo`
 - **Branch:** `main`
-- **Commit yang diaudit:** `6d77c941019ad41eed9ea3165e804ddc0b340d17`
+- **Commit yang diaudit:** `f41d30202d6dd9191cbf31a6b672c8a65fbeb0f2`
 - **Tanggal audit:** 2 Januari 2027
 - **Jenis audit:** pemeriksaan statis seluruh halaman HTML; bukan pengujian browser.
 
@@ -29,24 +29,16 @@ Pemeriksaan ini tidak menjalankan semua tema di browser dan belum memvalidasi se
 
 ## Temuan error dan potensi masalah
 
-### 1. File CSS bersama tidak tersedia — terkonfirmasi
+### 1. File CSS bersama — sudah dipulihkan
 
-Tujuh tema premium memanggil dua file yang tidak ada di repository:
+Dua stylesheet yang sebelumnya hilang telah ditemukan pada repository sumber `wahyuajismustofa30/dekeku-undangan` branch `main`, lalu disalin tanpa modifikasi ke lokasi yang diminta:
 
-- `/assets/css/universal.css`
-- `/assets/css/global.css`
+- `assets/css/universal.css` — SHA-256 Git blob: `7b8fe3c37dd566f1dbab8c1b56620bea7f1cee77`
+- `assets/css/global.css` — SHA-256 Git blob: `a1eb504f7c033d7175574c47ec9e8ea3a49275c6`
 
-Tema terdampak:
+Kedua file kini tersedia di repository demo pada path yang dirujuk oleh tujuh tema premium: `aisyah-farhan`, `alia-johan`, `amira-hilmi`, `anya-jordi`, `laras-rafi`, `nadya-fathan`, dan `zahra-naufal`.
 
-- Pernikahan Premium — `aisyah-farhan`
-- Pernikahan Premium — `alia-johan`
-- Pernikahan Premium — `amira-hilmi`
-- Pernikahan Premium — `anya-jordi`
-- Pernikahan Premium — `laras-rafi`
-- Pernikahan Premium — `nadya-fathan`
-- Pernikahan Premium — `zahra-naufal`
-
-Dampak: browser akan menerima 404 untuk stylesheet tersebut. Sebagian gaya bersama pada tema-tema ini berpotensi tidak tampil. File CSS tema masing-masing tetap tersedia; besarnya dampak visual perlu diuji di browser.
+Status: referensi lokal tersebut sudah terpenuhi secara statis. Hasil render dan hilangnya error 404 tetap perlu dikonfirmasi melalui browser.
 
 ### 2. Tautan placeholder menuju root — perlu ditinjau
 
@@ -61,7 +53,7 @@ Ketiganya mengarah ke root website, bukan URL fungsi atau tujuan acara yang spes
 ## Hasil pemeriksaan referensi HTML
 
 - 130 dari 130 halaman HTML telah diperiksa.
-- Tujuh halaman premium memiliki referensi ke dua stylesheet bersama yang hilang.
+- Tujuh halaman premium menggunakan dua stylesheet bersama yang kini telah dipulihkan.
 - Satu halaman premium memiliki tiga tautan root yang perlu ditinjau.
 - Referensi eksternal tidak dihitung sebagai file lokal dan belum diuji ketersediaannya.
 - Komentar HTML yang berisi contoh path tidak dianggap sebagai pemanggilan aset aktif.
@@ -81,8 +73,7 @@ Karena itu, hasil audit ini **belum dapat digunakan untuk menyatakan semua tema 
 
 ## Rekomendasi tindak lanjut
 
-1. Pulihkan atau sesuaikan dua stylesheet bersama untuk tujuh tema premium. Jangan membuat stylesheet pengganti sebelum sumber dan isi yang benar diperiksa.
-2. Periksa tiga tautan root pada tema `bulan-bintang` dan pastikan perilaku yang diinginkan.
-3. Validasi CSS dan JavaScript, lalu uji seluruh tema di browser.
-4. Catat error runtime berdasarkan nama tema, file, gejala, dan langkah reproduksi.
-5. Jangan mengubah file template sebelum sumber error dan perbaikannya jelas.
+1. Periksa tiga tautan root pada tema `bulan-bintang` dan pastikan perilaku yang diinginkan.
+2. Validasi CSS dan JavaScript, lalu uji seluruh tema di browser.
+3. Catat error runtime berdasarkan nama tema, file, gejala, dan langkah reproduksi.
+4. Jangan mengubah file template sebelum sumber error dan perbaikannya jelas.
