@@ -49,13 +49,13 @@ Ditemukan tiga tautan yang sebelumnya memakai `href="/"`:
 
 **Dua tautan peta sudah diperbaiki.** Keduanya sekarang membuka pencarian Google Maps berdasarkan alamat venue yang tertulis pada undangan: PO Hotel Semarang, Jl. Pemuda No.118, Semarang. Tidak ada alamat baru yang ditebak.
 
-**Tautan kalender belum diubah.** Data tanggal pada metadata deskripsi menyebut 19 Oktober 2024, sedangkan konfigurasi undangan menetapkan `2030-03-03T09:00:00+07:00`. Waktu selesai acara juga belum tersedia. Membuat URL kalender sekarang berisiko menghasilkan jadwal yang salah. Perlu konfirmasi tanggal dan jam acara yang benar serta jam selesai sebelum tautan kalender dibuat.
+**Tautan kalender sudah diisi dengan jadwal contoh.** Mengikuti persetujuan pemilik bahwa halaman ini merupakan template contoh dan data boleh dikarang, tombol kalender sekarang membuka Google Calendar dengan jadwal 3 Maret 2030, pukul 09.00–12.00 WIB (Asia/Jakarta). Data ini hanya contoh, bukan jadwal acara sebenarnya. Metadata deskripsi yang masih menyebut 19 Oktober 2024 belum diselaraskan karena perubahan tersebut tidak diperlukan untuk memperbaiki tautan kalender.
 
 ## Hasil pemeriksaan referensi HTML
 
 - 130 dari 130 halaman HTML telah diperiksa.
 - Tujuh halaman premium menggunakan dua stylesheet bersama yang kini telah dipulihkan.
-- Pada tema `bulan-bintang`, dua tautan peta telah diarahkan ke alamat venue; tautan kalender masih menunggu data jadwal yang benar.
+- Pada tema `bulan-bintang`, dua tautan peta telah diarahkan ke alamat venue dan tautan kalender menggunakan jadwal contoh 3 Maret 2030, pukul 09.00–12.00 WIB.
 - Referensi eksternal tidak dihitung sebagai file lokal dan belum diuji ketersediaannya.
 - Komentar HTML yang berisi contoh path tidak dianggap sebagai pemanggilan aset aktif.
 
