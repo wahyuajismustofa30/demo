@@ -40,21 +40,22 @@ Kedua file kini tersedia di repository demo pada path yang dirujuk oleh tujuh te
 
 Status: referensi lokal tersebut sudah terpenuhi secara statis. Hasil render dan hilangnya error 404 tetap perlu dikonfirmasi melalui browser.
 
-### 2. Tautan placeholder menuju root — perlu ditinjau
+### 2. Tautan venue dan kalender pada tema `bulan-bintang`
 
-Pada `template/pernikahan/premium/bulan-bintang/index.html), ditemukan tiga tautan `href="/"`:
+Ditemukan tiga tautan yang sebelumnya memakai `href="/"`:
 
-- Baris 1041 — tombol `add-to-calendar`
-- Baris 1217 — tautan `event-link`
-- Baris 1353 — tautan `event-link`
+- Dua tautan `event-link` berlabel **Lihat Peta**, pada baris sekitar 1217 dan 1353.
+- Satu tautan `add-to-calendar` pada baris sekitar 1041.
 
-Ketiganya mengarah ke root website, bukan URL fungsi atau tujuan acara yang spesifik. Ini berpotensi menjadi tautan placeholder yang tidak berfungsi sesuai label. Perlu diperiksa di browser dan ditentukan URL yang benar sebelum diperbaiki.
+**Dua tautan peta sudah diperbaiki.** Keduanya sekarang membuka pencarian Google Maps berdasarkan alamat venue yang tertulis pada undangan: PO Hotel Semarang, Jl. Pemuda No.118, Semarang. Tidak ada alamat baru yang ditebak.
+
+**Tautan kalender belum diubah.** Data tanggal pada metadata deskripsi menyebut 19 Oktober 2024, sedangkan konfigurasi undangan menetapkan `2030-03-03T09:00:00+07:00`. Waktu selesai acara juga belum tersedia. Membuat URL kalender sekarang berisiko menghasilkan jadwal yang salah. Perlu konfirmasi tanggal dan jam acara yang benar serta jam selesai sebelum tautan kalender dibuat.
 
 ## Hasil pemeriksaan referensi HTML
 
 - 130 dari 130 halaman HTML telah diperiksa.
 - Tujuh halaman premium menggunakan dua stylesheet bersama yang kini telah dipulihkan.
-- Satu halaman premium memiliki tiga tautan root yang perlu ditinjau.
+- Pada tema `bulan-bintang`, dua tautan peta telah diarahkan ke alamat venue; tautan kalender masih menunggu data jadwal yang benar.
 - Referensi eksternal tidak dihitung sebagai file lokal dan belum diuji ketersediaannya.
 - Komentar HTML yang berisi contoh path tidak dianggap sebagai pemanggilan aset aktif.
 
@@ -73,7 +74,7 @@ Karena itu, hasil audit ini **belum dapat digunakan untuk menyatakan semua tema 
 
 ## Rekomendasi tindak lanjut
 
-1. Periksa tiga tautan root pada tema `bulan-bintang` dan pastikan perilaku yang diinginkan.
+1. Konfirmasi tanggal, jam mulai, dan jam selesai untuk tautan kalender `bulan-bintang`.
 2. Validasi CSS dan JavaScript, lalu uji seluruh tema di browser.
 3. Catat error runtime berdasarkan nama tema, file, gejala, dan langkah reproduksi.
 4. Jangan mengubah file template sebelum sumber error dan perbaikannya jelas.
