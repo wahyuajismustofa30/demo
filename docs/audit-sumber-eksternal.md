@@ -14,13 +14,14 @@ Audit ini memetakan sumber dan cara pemakaiannya. Audit ini **tidak** menyatakan
 
 ## 1. Temuan prioritas
 
-### 1.1 Referensi stylesheet ke commit repository sumber yang tidak ditemukan
+### 1.1 Referensi stylesheet eksternal — sudah diperbaiki
 
-Enam template premium masih memuat `universal.css` dari URL jsDelivr yang menggunakan commit:
+Sebelumnya enam template premium memakai URL jsDelivr ke repository `dekeku-undangan` dengan dua commit yang tidak ditemukan oleh GitHub API:
 
-`b2252b4b6ea6172aa56611df2ee556977ed39e17`
+- `b2252b4b6ea6172aa56611df2ee556977ed39e17` untuk `universal.css`
+- `8a7798fd5c88d3ed9dff87aca43e6415e10aca01` untuk `global.css`
 
-Pencarian GitHub API untuk commit tersebut menghasilkan `422 No commit found`. Enam template yang terdeteksi:
+Kedua stylesheet tersedia secara lokal di repository demo. Pada 2 Januari 2027, referensi di enam template berikut diubah menjadi path relatif ke file lokal:
 
 - `template/pernikahan/premium/dea-habib/index.html`
 - `template/pernikahan/premium/citra-dimas/index.html`
@@ -29,16 +30,14 @@ Pencarian GitHub API untuk commit tersebut menghasilkan `422 No commit found`. E
 - `template/pernikahan/premium/dinda-ahmad/index.html`
 - `template/pernikahan/premium/laras-rafi/index.html`
 
-Lima template pertama juga memakai URL jsDelivr untuk `global.css` dengan commit `8a7798fd5c88d3ed9dff87aca43e6415e10aca01`, yang juga tidak ditemukan oleh GitHub API. Pada `laras-rafi`, `global.css` direferensikan dari path lokal `/assets/css/global.css`.
+Path yang digunakan:
 
-Kedua stylesheet tersedia sebagai file lokal di repository demo:
+- `../../../../assets/css/universal.css`
+- `../../../../assets/css/global.css`
 
-- `assets/css/universal.css`
-- `assets/css/global.css`
+Dengan demikian, keenam halaman tidak lagi memerlukan CDN jsDelivr untuk dua stylesheet bersama tersebut. Ini menghilangkan ketergantungan pada commit eksternal yang tidak ditemukan.
 
-**Dampak potensial:** stylesheet dari URL eksternal yang mengacu ke commit yang tidak ditemukan berisiko gagal dimuat. File lokal tersedia, tetapi keenam template belum diuji di browser untuk memastikan tidak ada perbedaan cascade atau tampilan.
-
-**Saran:** ubah referensi enam template agar menggunakan stylesheet lokal setelah pemeriksaan visual pada keenam template. Perubahan kode belum dilakukan dalam audit ini.
+**Verifikasi:** file CSS lokal ditemukan di repository. Keenam HTML diperiksa ulang untuk memastikan kedua path relatif tercantum dan URL commit lama tidak lagi digunakan. Pengujian visual/browser pada keenam template masih perlu dilakukan; perubahan path saja belum membuktikan kesetaraan tampilan.
 
 ### 1.2 Konfigurasi runtime tidak ditemukan di root repository
 
@@ -144,4 +143,4 @@ File `universal.css` dan `global.css` sudah tersedia secara lokal di repository 
 - Belum dipastikan status HTTP seluruh URL CDN, font, gambar, API, dan layanan pihak ketiga.
 - Tidak ada file website atau konfigurasi yang diubah selama audit ini.
 
-**Kesimpulan:** repository demo memiliki ketergantungan eksternal yang cukup luas. Temuan paling konkret adalah referensi stylesheet ke commit yang tidak ditemukan, ketergantungan konfigurasi `config.json` pada modul lama, dan risiko preview mengarah ke API produksi. Selesaikan ketiga hal tersebut sebelum menganggap integrasi eksternal siap untuk website pengganti produksi.
+**Kesimpulan:** referensi dua stylesheet bersama pada enam template premium sudah dialihkan ke file lokal. Ketergantungan eksternal lain tetap perlu ditinjau, terutama konfigurasi `config.json` pada modul lama, kemungkinan preview mengarah ke API produksi, Google Apps Script, dan Worker pembayaran. Pengujian browser menyeluruh tetap diperlukan sebelum website dianggap siap untuk menggantikan situs produksi.
