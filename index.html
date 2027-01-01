@@ -1,86 +1,160 @@
 <!doctype html>
 <html lang="id">
 <head>
+  <meta name="robots" content="noindex,follow">
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f172a">
-  <meta name="description" content="Halaman demo sederhana DEKEKU.">
-  <meta name="robots" content="noindex">
-  <title>DEKEKU Demo</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #172033;
-      background: #f4f7fb;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; }
-    .container { width: min(100% - 32px, 960px); margin: 0 auto; }
-    header { padding: 22px 0; }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; }
-    .logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #2563eb; color: white; }
-    main { padding: 58px 0 72px; }
-    .hero { max-width: 680px; }
-    .eyebrow { color: #2563eb; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { margin: 14px 0; font-size: clamp(2.3rem, 7vw, 4.4rem); line-height: 1.04; letter-spacing: -.06em; }
-    .lead { color: #64748b; font-size: 1.08rem; line-height: 1.75; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 42px; }
-    .card { padding: 24px; border: 1px solid #e2e8f0; border-radius: 18px; background: white; box-shadow: 0 12px 35px #0f172a08; }
-    .card h2 { margin: 0 0 10px; font-size: 1.05rem; }
-    .muted { color: #64748b; line-height: 1.65; }
-    button { border: 0; border-radius: 10px; padding: 11px 16px; background: #2563eb; color: white; font: inherit; font-weight: 700; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
-    button:focus-visible, a:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
-    #count { display: inline-block; min-width: 2ch; margin: 14px 0; font-size: 2rem; font-weight: 800; }
-    .repo-link { color: #2563eb; font-weight: 700; text-decoration: none; }
-    .repo-link:hover { text-decoration: underline; }
-    footer { padding: 22px 0; border-top: 1px solid #e2e8f0; color: #94a3b8; font-size: .85rem; }
-    @media (max-width: 640px) {
-      main { padding-top: 34px; }
-      .grid { grid-template-columns: 1fr; margin-top: 30px; }
-      .card { padding: 20px; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="DEKEKU menyediakan layanan pembuatan website untuk bisnis dan personal serta undangan digital. Jelajahi layanan, paket, dan pilihan desain.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/icons/favicon-48.png" sizes="48x48">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <title>DEKEKU — Your Digital Space</title>
+  <link rel="canonical" href="https://dekeku.my.id/">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DEKEKU">
+  <meta property="og:title" content="DEKEKU — Your Digital Space">
+  <meta property="og:description" content="DEKEKU menyediakan layanan pembuatan website untuk bisnis dan personal serta undangan digital. Jelajahi layanan, paket, dan pilihan desain.">
+  <meta property="og:url" content="https://dekeku.my.id/">
+  <meta name="twitter:card" content="summary">
 </head>
 <body>
-  <header class="container">
-    <div class="brand"><span class="logo">D</span><span>DEKEKU Demo</span></div>
-  </header>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div data-component="header" data-root=""></div>
 
-  <main class="container">
-    <section class="hero">
-      <div class="eyebrow">Contoh halaman statis</div>
-      <h1>Mulai dari yang sederhana.</h1>
-      <p class="lead">Ini adalah halaman contoh yang disajikan langsung dari repository GitHub. Dibuat dengan HTML, CSS, dan JavaScript tanpa framework.</p>
+  <main id="main">
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> YOUR DIGITAL SPACE</span>
+          <h1>Pilih desain digital yang <span>paling mewakili</span> momen dan kebutuhanmu.</h1>
+          <p class="hero-lead">Jelajahi layanan website untuk bisnis dan personal, serta pilihan undangan digital. Lihat preview dan temukan solusi yang sesuai dengan kebutuhanmu.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#produk-unggulan">Jelajahi Produk <span aria-hidden="true">↓</span></a>
+            <a class="text-link text-link-light" href="#layanan">Kenali layanan kami <span aria-hidden="true">↗</span></a>
+          </div>
+          
+        </div>
+        <div class="hero-art" aria-label="Ilustrasi tampilan website dan undangan digital" role="img">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="browser-card">
+            <div class="browser-top"><span></span><span></span><span></span><i>yourbrand.id</i></div>
+            <div class="browser-content">
+              <div class="browser-brand"><b>BRAND.</b><span>ABOUT&nbsp;&nbsp; WORK&nbsp;&nbsp; CONTACT</span></div>
+              <div class="browser-title">Make your<br><em>ideas matter.</em></div>
+              <div class="browser-line"></div><div class="browser-line short"></div>
+              <div class="browser-action">EXPLORE MORE ↗</div>
+              <div class="browser-shape"></div>
+            </div>
+          </div>
+          <div class="invite-card">
+            <div class="invite-frame"><span class="invite-kicker">THE WEDDING OF</span><strong>A & R</strong><span class="invite-script">A special day</span><span class="invite-date">SAVE THE DATE · 12.12.26</span></div>
+          </div>
+          <div class="floating-stamp"><span>IDEA</span><b>↗</b><span>TO ONLINE</span></div>
+          <div class="hero-caption">DESIGN THAT FEELS LIKE YOU.</div>
+        </div>
+      </div>
+      <div class="hero-bottom container"><span>130 PILIHAN DESAIN</span><span>PREVIEW · PILIH · PESAN</span></div>
     </section>
 
-    <section class="grid" aria-label="Contoh fitur">
-      <article class="card">
-        <h2>Contoh interaksi</h2>
-        <p class="muted">Tekan tombol untuk menaikkan angka. Interaksi ini berjalan di browser tanpa server.</p>
-        <div id="count" aria-live="polite">0</div><br>
-        <button id="addButton" type="button">Tambah angka</button>
-      </article>
+    <section class="home-products section-space" id="produk-unggulan"><div class="container"><div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> PILIH DESAIN</p><h2>Temukan desain<br><span>yang kamu suka.</span></h2></div><p class="section-lead">Mulai dari kategori acara dan tema, lalu lihat pilihan desain yang tersedia.</p></div><nav class="home-category-list" id="home-categories" aria-label="Kategori produk"><span class="home-loading">Memuat kategori…</span></nav><div class="home-featured-grid shop-grid" id="home-featured-products" aria-live="polite"><p class="shop-empty">Memuat pilihan produk…</p></div><div class="home-products-footer"><a class="button button-dark" href="pages/produk.html">Lihat Semua 130 Produk <span aria-hidden="true">↗</span></a></div></div></section><section class="services section-space" id="layanan">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> WHAT WE DO</p><h2>Dua kebutuhan,<br><span>satu ruang kreatif.</span></h2></div>
+          <p class="section-lead">Pilih layanan yang paling sesuai dengan kebutuhan Anda. Kami bantu dari konsep hingga siap ditampilkan.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card service-web">
+            <div class="service-visual web-visual" aria-hidden="true">
+              <div class="mini-window"><div class="mini-window-bar"><i></i><i></i><i></i></div><div class="mini-site"><b>YOUR BRAND</b><span class="mini-nav">HOME&nbsp;&nbsp; ABOUT&nbsp;&nbsp; CONTACT</span><strong>Build your<br>digital presence.</strong><i class="mini-cta"></i><div class="mini-panels"><i></i><i></i><i></i></div></div></div>
+              <span class="visual-label">01 / WEB BUILDER</span>
+            </div>
+            <div class="service-content"><div class="service-index">01 — WEBSITE</div><h3>Website untuk bisnis & personal</h3><p>Bangun kehadiran online melalui website profil, landing page, portofolio, atau katalog sederhana yang mencerminkan identitas Anda.</p><a class="arrow-link" href="pages/paket.html">Jelajahi layanan website <span>↗</span></a></div>
+          </article>
+          <article class="service-card service-invite">
+            <div class="service-visual invite-visual" aria-hidden="true">
+              <div class="paper-invite"><span>YOU ARE INVITED TO</span><b>Our<br>Wedding</b><i>the beginning of forever</i><small>12 · 12 · 2026</small></div>
+              <div class="paper-shadow"></div><span class="visual-label">02 / DIGITAL INVITATION</span>
+            </div>
+            <div class="service-content"><div class="service-index">02 — INVITATION</div><h3>Undangan digital</h3><p>Bagikan kabar bahagia dengan undangan online yang praktis, personal, dan dirancang untuk membuat momen istimewa semakin berkesan.</p><a class="arrow-link" href="pages/paket.html">Jelajahi undangan digital <span>↗</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-      <article class="card">
-        <h2>Informasi repository</h2>
-        <p class="muted">Source halaman ini disimpan di branch <strong>main</strong> pada repository demo.</p>
-        <p><a class="repo-link" href="https://github.com/wahyuajismustofa30/demo">Lihat repository GitHub ↗</a></p>
-      </article>
+    <section class="benefits section-space">
+      <div class="container">
+        <div class="section-heading compact-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> WHY DEKEKU</p><h2>Hal sederhana yang<br><span>membuat perbedaan.</span></h2></div></div>
+        <div class="benefit-grid">
+          <article class="benefit-item"><span class="benefit-no">01</span><div><h3>Desain yang terarah</h3><p>Tampilan disusun dengan hierarki yang jelas agar identitas dan informasi mudah dikenali.</p></div><span class="benefit-icon">↗</span></article>
+          <article class="benefit-item"><span class="benefit-no">02</span><div><h3>Nyaman di berbagai layar</h3><p>Layout responsif agar website tetap nyaman dibuka melalui ponsel, tablet, maupun desktop.</p></div><span class="benefit-icon">⌘</span></article>
+          <article class="benefit-item"><span class="benefit-no">03</span><div><h3>Proses yang jelas</h3><p>Mulai dari kebutuhan, pilihan desain, preview, hingga publikasi disampaikan dengan alur yang mudah diikuti.</p></div><span class="benefit-icon">◎</span></article>
+          <article class="benefit-item"><span class="benefit-no">04</span><div><h3>Fleksibel sesuai kebutuhan</h3><p>Fitur dan tampilan dapat dibicarakan agar solusi yang dibuat tidak berlebihan maupun kurang tepat.</p></div><span class="benefit-icon">✳</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing section-space" id="harga">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> SIMPLE & TRANSPARENT</p><h2>Mulai dari kebutuhan.<br><span>Pilih yang sesuai.</span></h2></div><p class="section-lead">Pilihan paket untuk website dan undangan digital. Detail fitur dan ketentuan tersedia di halaman paket.</p></div>
+        <div class="price-groups">
+          <div class="price-group"><div class="price-group-head"><span>01 / DIGITAL INVITATION</span><h3>Undangan digital</h3><p>Untuk berbagi momen istimewa.</p></div><div class="price-list">
+            <a class="price-row" href="pages/paket.html"><span><b>Ghibli</b><small>Ilustrasi · tema standar</small></span><strong>Rp75K</strong><span class="price-arrow">↗</span></a>
+            <a class="price-row" href="pages/paket.html"><span><b>Prewedding</b><small>Foto custom · tema standar</small></span><strong>Rp99K</strong><span class="price-arrow">↗</span></a>
+            <a class="price-row" href="pages/paket.html"><span><b>Premium</b><small>Layout unik · fitur lengkap</small></span><strong>Rp119K</strong><span class="price-arrow">↗</span></a>
+          </div></div>
+          <div class="price-group"><div class="price-group-head"><span>02 / WEB BUILDER</span><h3>Website bisnis</h3><p>Untuk usaha, personal, dan portofolio.</p></div><div class="price-list">
+            <a class="price-row" href="pages/paket.html"><span><b>Website statis</b><small>Tanpa biaya bulanan</small></span><strong>Rp0K<small>/bulan</small></strong><span class="price-arrow">↗</span></a>
+            <a class="price-row" href="pages/paket.html"><span><b>Usaha kecil</b><small>Update konten · perawatan</small></span><strong>Rp45K<small>/bulan</small></strong><span class="price-arrow">↗</span></a>
+            <a class="price-row" href="pages/paket.html"><span><b>UKM</b><small>Website dengan perawatan rutin</small></span><strong>Rp95K<small>/bulan</small></strong><span class="price-arrow">↗</span></a>
+          </div></div>
+        </div>
+        <div class="pricing-footnote"><span>* Biaya setting awal berlaku untuk paket website. Detail harga, fitur, dan ketentuan dapat dilihat pada halaman paket.</span><a class="arrow-link" href="pages/paket.html">Lihat detail semua paket <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="process section-space" id="proses">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> HOW IT WORKS</p><h2>Dari ide menjadi<br><span>siap dibagikan.</span></h2></div><p class="section-lead">Alur kerja yang sederhana membantu Anda mengetahui apa yang perlu disiapkan di setiap tahap.</p></div>
+        <div class="process-grid">
+          <article><span>01</span><h3>Ceritakan kebutuhan</h3><p>Tentukan jenis layanan, tujuan, dan gambaran hasil yang diinginkan.</p></article>
+          <article><span>02</span><h3>Pilih konsep</h3><p>Diskusikan tampilan, konten, fitur, serta paket yang sesuai.</p></article>
+          <article><span>03</span><h3>Tinjau preview</h3><p>Periksa hasil awal dan sampaikan penyesuaian sesuai kesepakatan.</p></article>
+          <article><span>04</span><h3>Publikasi</h3><p>Setelah disetujui, website atau undangan siap dibagikan secara online.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section-space" id="faq">
+      <div class="container faq-grid">
+        <div><p class="eyebrow"><span class="eyebrow-dot"></span> GOOD TO KNOW</p><h2>Punya pertanyaan?<br><span>Mulai dari sini.</span></h2><p class="section-lead">Beberapa hal yang sering ditanyakan sebelum memulai proyek.</p><a class="arrow-link" href="pages/paket.html">Baca informasi paket <span>↗</span></a></div>
+        <div class="faq-list">
+          <details><summary>Apakah bisa menggunakan domain sendiri?<span>+</span></summary><p>Bisa. Anda dapat menggunakan domain milik sendiri atau memilih subdomain gratis dari dekeku.my.id sesuai ketentuan layanan.</p></details>
+          <details><summary>Apakah bisa meminta fitur tambahan?<span>+</span></summary><p>Bisa. Kebutuhan seperti formulir, galeri, katalog, atau fitur interaktif dapat dikonsultasikan. Biaya tambahan akan diinformasikan sebelum pengerjaan.</p></details>
+          <details><summary>Apakah saya bisa melihat hasil sebelum dipublikasikan?<span>+</span></summary><p>Ya. Anda akan menerima tautan preview untuk meninjau hasil dan menyampaikan revisi sebelum rilis resmi.</p></details>
+          <details><summary>Apa yang perlu disiapkan?<span>+</span></summary><p>Siapkan deskripsi usaha atau acara, logo, gambar, teks konten, kontak, dan referensi desain jika tersedia.</p></details>
+          <details><summary>Apakah website bisa dibuka dari ponsel?<span>+</span></summary><p>Ya. Website dirancang responsif agar dapat digunakan pada ponsel, tablet, dan desktop.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container closing-inner"><p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> LET'S MAKE IT REAL</p><h2>Ada ide yang ingin<br><em>diwujudkan?</em></h2><div class="closing-bottom"><p>Ceritakan kebutuhan Anda. Temukan layanan dan paket yang paling sesuai untuk memulainya.</p><a class="button button-light" href="pages/paket.html">Temukan Paket Anda <span aria-hidden="true">↗</span></a></div><div class="closing-decoration">DEKEKU<span>.</span></div></div>
     </section>
   </main>
 
-  <footer><div class="container">DEKEKU Demo · Halaman contoh GitHub Pages</div></footer>
-
-  <script>
-    "use strict";
-    let count = 0;
-    const countDisplay = document.getElementById("count");
-    document.getElementById("addButton").addEventListener("click", () => {
-      count += 1;
-      countDisplay.textContent = String(count);
-    });
-  </script>
+  <div data-component="footer" data-root=""></div>
+  <script src="js/components.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/featured.js"></script>
 </body>
 </html>
