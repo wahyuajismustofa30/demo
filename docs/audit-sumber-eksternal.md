@@ -49,15 +49,15 @@ Fungsi tersebut menampilkan pesan konfigurasi gagal dan mengembalikan `null` ket
 
 **Kesimpulan sementara:** risiko `config.json` dan API produksi berlaku jika modul lama dipakai oleh halaman lain atau diaktifkan kemudian; belum ada bukti statis bahwa modul tersebut dipanggil oleh halaman website utama demo saat ini. Pencarian GitHub adalah pemeriksaan referensi kode, bukan uji runtime browser.
 
-### 1.3 Google Apps Script menerima data formulir
+### 1.3 Google Apps Script — tidak lagi digunakan
 
-`assets/js/khitan-1.js` mengirim data formulir RSVP ke Google Apps Script. Kode menyusun data formulir ke dalam query URL dan melakukan request ke layanan tersebut. Database yang dipilih pada file ini bernama `preview2`.
+Pemilik proyek mengonfirmasi bahwa Google Apps Script sudah tidak digunakan lagi.
 
-Beberapa file data JSON template premium juga mendeklarasikan endpoint Google Apps Script yang sama. Deklarasi URL saja belum membuktikan bahwa semua template melakukan request.
+Referensi lama masih ditemukan di `assets/js/khitan-1.js`, yang berisi request RSVP ke endpoint Google Apps Script, serta pada beberapa file data JSON template premium yang mendeklarasikan URL serupa. Keberadaan kode dan deklarasi tersebut **tidak berarti layanan masih digunakan**.
 
-**Risiko:** data RSVP diproses oleh layanan eksternal, bukan sepenuhnya oleh repository demo. Query URL juga dapat terekspos pada log request dan riwayat jaringan.
+**Status:** layanan dinyatakan tidak digunakan. Audit ini tidak mengirim request ke endpoint tersebut. Referensi kode lama masih tertinggal dan perlu diperlakukan sebagai kode legacy sampai dipastikan apakah masih diperlukan untuk kompatibilitas template.
 
-**Saran:** sebelum digunakan untuk data undangan sebenarnya, pastikan pemilik endpoint, kebijakan akses, validasi input, dan tujuan penyimpanan. Hindari mengirim data pribadi melalui query URL; gunakan metode request yang sesuai setelah backend ditinjau.
+**Tindak lanjut:** jangan aktifkan kembali request tersebut. Pembersihan kode hanya dilakukan setelah seluruh template terkait diperiksa agar tidak merusak fungsi lain.
 
 ### 1.4 API DEKEKU dan alamat pengembangan
 
@@ -129,7 +129,7 @@ File `universal.css` dan `global.css` sudah tersedia secara lokal di repository 
 1. Ganti referensi stylesheet CDN yang menunjuk commit tidak ditemukan dengan file lokal, setelah pemeriksaan visual.
 2. Pertahankan status modul runtime lama sebagai belum dipakai oleh website utama berdasarkan pencarian referensi statis; verifikasi ulang bila halaman baru mengimpor modul tersebut.
 3. Jika modul runtime lama akan diaktifkan kembali, sediakan konfigurasi runtime yang valid dan pisahkan endpoint API preview dari API produksi sebelum mengaktifkan fungsi data atau operasi tulis.
-4. Audit endpoint Google Apps Script dan alur RSVP; pastikan data contoh tidak tercampur dengan data pengguna.
+4. Google Apps Script sudah tidak digunakan menurut konfirmasi pemilik proyek. Tinjau dan bersihkan referensi legacy setelah memastikan tidak ada template yang masih bergantung padanya.
 5. Pastikan Worker pembayaran benar-benar menggunakan sandbox dan tidak menimbulkan transaksi nyata.
 6. Ganti URL kalender HTTP menjadi HTTPS setelah daftar template dan parameter acara diverifikasi.
 7. Uji seluruh URL aset eksternal dari browser, termasuk status HTTP, console, network, dan tampilan ponsel/desktop.
@@ -146,4 +146,4 @@ File `universal.css` dan `global.css` sudah tersedia secara lokal di repository 
 - Tidak ada file website atau konfigurasi runtime yang diubah selama audit ini.
 - Pencarian referensi statis tidak menemukan entrypoint runtime DEKEKU lama pada halaman website utama; hasil ini belum menggantikan uji browser/runtime.
 
-**Kesimpulan:** referensi dua stylesheet bersama pada enam template premium sudah dialihkan ke file lokal. Ketergantungan eksternal lain tetap perlu ditinjau, terutama konfigurasi `config.json` pada modul lama, kemungkinan preview mengarah ke API produksi, Google Apps Script, dan Worker pembayaran. Pengujian browser menyeluruh tetap diperlukan sebelum website dianggap siap untuk menggantikan situs produksi.
+**Kesimpulan:** referensi dua stylesheet bersama pada enam template premium sudah dialihkan ke file lokal. Ketergantungan eksternal lain tetap perlu ditinjau, terutama konfigurasi `config.json` pada modul lama, kemungkinan preview mengarah ke API produksi, sisa referensi Google Apps Script yang sudah tidak digunakan, dan Worker pembayaran. Pengujian browser menyeluruh tetap diperlukan sebelum website dianggap siap untuk menggantikan situs produksi.
