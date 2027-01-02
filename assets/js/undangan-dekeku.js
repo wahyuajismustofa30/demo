@@ -128,7 +128,7 @@ function renderRSVP(set) {
       : undefined;
 
     html = `
-      <form data-aksi="${aksi}" data-file="${fileTamu.file}" ${filter ? `data-filter='${filter}'` : ""} data-dekeku_proxy="true">
+      <form data-aksi="${aksi}" data-file="${escapeHtml(fileTamu.file)}" ${filter ? `data-filter='${escapeHtml(filter)}'` : ""} data-dekeku_proxy="true">
         <!-- Status -->
         <div class="rsvp-status-wrap">
           <div class="rsvp-status-head" data-aos="fade-up" data-aos-duration="1200">
@@ -165,7 +165,7 @@ function renderRSVP(set) {
           </div>
         </div>
 
-        <input type="hidden" name="nama" value="${dekeku.params_1.to}">
+        <input type="hidden" name="nama" value="${escapeHtml(dekeku.params_1.to)}">
         
         <!-- Submit -->
         <div class="rsvp-confirm-wrap" data-aos="fade-up" data-aos-duration="1200">
@@ -291,6 +291,7 @@ function renderKomentar() {
 function formatTanggal(isoString) {
   if (!isoString) return "-";
   const tanggal = new Date(isoString);
+  if (Number.isNaN(tanggal.getTime())) return "-";
   return tanggal.toLocaleDateString("id-ID", {
     day: "2-digit",
     month: "long",
@@ -303,8 +304,10 @@ function formatTanggal(isoString) {
 
 function showAlert(pesan, status) {
   const alertBox = document.getElementById("alert");
+  if (!alertBox) { console.warn("Elemen #alert tidak ditemukan:", pesan); return; }
   const alertText = alertBox.querySelector(".alert-text");
   const alertClose = alertBox.querySelector(".alert-close");
+  if (!alertText) { console.warn("Elemen .alert-text tidak ditemukan."); return; }
 
   alertBox.className = `alert show ${status}`;
   alertText.textContent = pesan;
@@ -315,9 +318,7 @@ function showAlert(pesan, status) {
     closeAlert();
   }, 5000);
 
-  alertClose.onclick = () => {
-    closeAlert();
-  };
+  if (alertClose) alertClose.onclick = () => closeAlert();
 }
 _dF.showAlert = showAlert;
 window.alert = function(message) {
@@ -326,6 +327,7 @@ window.alert = function(message) {
 
 function closeAlert() {
   const alertBox = document.getElementById("alert");
+  if (!alertBox) return;
   alertBox.className = "alert hide";
   if (alertBox._timeoutId) {
     clearTimeout(alertBox._timeoutId);
@@ -335,28 +337,31 @@ function closeAlert() {
 
 export async function initUndangan(){
   dekeku.prosesJs += 1;
-  filePesan = {file:`${fileName}.pesan`, nama: "pesan"};
-  fileTamu = {file:`${fileName}.tamu`, nama: "tamu", obj:true, filter:{nama: dekeku.params_1.to}};
-  _dF.pushUniqueObj(dekeku.daftarJson,"nama",fileTamu,filePesan);
-  await _dF.loadAllData();
+  try {
+    filePesan = {file:`${fileName}.pesan`, nama: "pesan"};
+    fileTamu = {file:`${fileName}.tamu`, nama: "tamu", obj:true, filter:{nama: dekeku.params_1.to}};
+    _dF.pushUniqueObj(dekeku.daftarJson,"nama",fileTamu,filePesan);
+    await _dF.loadAllData();
 
-  if(typeof dekeku.params_1.to === "undefined" ){
-    dekeku.params_1.to = dekeku.dataJson.seller.nama;
-    _dF.params.setParam("to", dekeku.params_1.to);
+    if(typeof dekeku.params_1.to === "undefined" ){
+      dekeku.params_1.to = dekeku.dataJson.seller.nama;
+      _dF.params.setParam("to", dekeku.params_1.to);
+    }
+
+    gantiIsiClass("nama",dekeku.params_1.to);
+    initRSVP();
+    initFormKomentar();
+    _dF.initDekeku();
+  } finally {
+    dekeku.prosesJs -= 1;
   }
-
-  gantiIsiClass("nama",dekeku.params_1.to);
-  initRSVP();
-  initFormKomentar();
-  _dF.initDekeku();
-  dekeku.prosesJs -= 1;
 }
 
 
 function escapeHtml(text) {
   const div = document.createElement("div");
   div.textContent = text;
-  return div.innerHTML;
+  return div.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 function makeLog(vars) {
