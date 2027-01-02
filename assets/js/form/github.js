@@ -7,10 +7,8 @@ export async function handleGithubPostFormSubmit(form) {
 	let data;
   try{
     data = getDataForm(form);
-  }catch (err){
-    if (err.message){
-      return _dekeku.function.showAlert(err.message, "error");
-    }
+  } catch (err) {
+    return _dekeku.function.showAlert(err.message || "Data formulir tidak valid", "error");
   }
   
   _dekeku.function.showAlert("Mengirim data", "info");
@@ -23,15 +21,14 @@ export async function handleGithubPostFormSubmit(form) {
     const resJson = await res.json().catch(() => ({}));
 
     if (res.ok) {
-      _dekeku.function.showAlert("Data Berhasil Dikirim", "success");
-      let file = _dekeku.daftarJson.find(item => item.file === fileKey);
+      const file = _dekeku.daftarJson.find(item => item.file === fileKey);
       if (!file) throw new Error("Konfigurasi data tidak ditemukan: " + fileKey);
-      let setItem = _dekeku.function.setDataJson(file,resJson.data);
-        if (setItem){
-          _dekeku.proxy.saveDekeku.value = true;
-        }
+      const setItem = _dekeku.function.setDataJson(file, resJson.data);
+      if (!setItem) throw new Error("Respons data tidak dapat diterapkan ke tampilan.");
+      _dekeku.function.showAlert("Data Berhasil Dikirim", "success");
+      if (setItem) _dekeku.proxy.saveDekeku.value = true;
       form.reset();
-      if (form.dataset.dekeku_proxy && _dekeku.proxy[file.nama]) {
+      if (form.dataset.dekeku_proxy && _dekeku.proxy?.[file.nama]) {
         _dekeku.proxy[file.nama].value = true;
       }
     } else {
@@ -53,10 +50,8 @@ export async function handleGithubUpdateFormSubmit(form) {
     let data;
     try{
       data = getDataForm(form);
-    }catch (err){
-      if (err.message){
-        return _dekeku.function.showAlert(err.message, "error");
-      }
+    } catch (err) {
+      return _dekeku.function.showAlert(err.message || "Data formulir tidak valid", "error");
     }
 
     _dekeku.function.showAlert("Mengirim data", "info");
@@ -66,17 +61,16 @@ export async function handleGithubUpdateFormSubmit(form) {
         body: JSON.stringify({ detailFile:fileKey, newData: data, query: query })
       });
 
-    const resJson = await res.json();
+    const resJson = await res.json().catch(() => ({}));
     if (res.ok) {
-      _dekeku.function.showAlert("Data Berhasil Dikirim", "success");
-      let file = _dekeku.daftarJson.find(item => item.file === fileKey);
+      const file = _dekeku.daftarJson.find(item => item.file === fileKey);
       if (!file) throw new Error("Konfigurasi data tidak ditemukan: " + fileKey);
-      let setItem = _dekeku.function.setDataJson(file,resJson.data);
-      if (setItem){
-        _dekeku.proxy.saveDekeku.value = true;
-      }
+      const setItem = _dekeku.function.setDataJson(file, resJson.data);
+      if (!setItem) throw new Error("Respons data tidak dapat diterapkan ke tampilan.");
+      _dekeku.function.showAlert("Data Berhasil Dikirim", "success");
+      if (setItem) _dekeku.proxy.saveDekeku.value = true;
       form.reset();
-      if (form.dataset.dekeku_proxy && _dekeku.proxy[file.nama]) {
+      if (form.dataset.dekeku_proxy && _dekeku.proxy?.[file.nama]) {
         _dekeku.proxy[file.nama].value = true;
       }
     } else {
