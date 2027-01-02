@@ -169,7 +169,10 @@ function setupSmoothScroll(selector, musicCallback) {
   document.querySelectorAll(selector).forEach((link) => {
     link.addEventListener("click", function (e) {
       const href = this.getAttribute("href");
-      const target = document.querySelector(href);
+      let target = null;
+      if (href && href.startsWith("#") && href.length > 1) {
+        try { target = document.querySelector(href); } catch (err) { console.warn("Target smooth scroll tidak valid:", href); }
+      }
 
       if (typeof musicCallback === "function") musicCallback();
 
@@ -202,6 +205,7 @@ function showAlert(pesan, status) {
 
   const alertText = alertBox.querySelector(".alert-text");
   const alertClose = alertBox.querySelector(".alert-close");
+  if (!alertText) return;
   
   alertBox.className = `alert show ${status}`;
   alertText.textContent = pesan;
@@ -212,13 +216,12 @@ function showAlert(pesan, status) {
     closeAlert();
   }, 5000);
   
-  alertClose.onclick = () => {
-    closeAlert();
-  };
+  if (alertClose) alertClose.onclick = () => closeAlert();
 }
 
 function closeAlert() {
   const alertBox = document.getElementById("alert");
+  if (!alertBox) return;
   alertBox.className = "alert hide";
   if (alertBox._timeoutId) {
     clearTimeout(alertBox._timeoutId);
@@ -234,6 +237,7 @@ function closeAlert() {
       const videoId = wrapper.dataset.videoId;
       const container = wrapper.querySelector('.youtube-container');
       const thumbnail = wrapper.querySelector('.custom-thumbnail');
+      if (!videoId || !container || !thumbnail || !window.YT?.Player) return;
 
       const player = new YT.Player(container, {
         videoId: videoId,
@@ -245,10 +249,10 @@ function closeAlert() {
         events: {
           onStateChange: (event) => {
             if (event.data === YT.PlayerState.ENDED || event.data === YT.PlayerState.PAUSED) {
-              thumbnail.style.display = 'flex';
+              if (thumbnail) thumbnail.style.display = 'flex';
               playAudio();
             } else if (event.data === YT.PlayerState.PLAYING) {
-              thumbnail.style.display = 'none';
+              if (thumbnail) thumbnail.style.display = 'none';
               pauseAudio();
             }
           }
