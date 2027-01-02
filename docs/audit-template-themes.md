@@ -203,3 +203,17 @@ Pengujian lanjutan dilakukan melalui Chrome Android 159.0.8154.112 pada Samsung 
 - Tidak ada file website yang diubah dalam sesi audit browser ini.
 
 **Kesimpulan:** 74 halaman pernikahan telah dikunjungi dan diperiksa melalui browser. Temuan runtime utama saat ini adalah konfigurasi preview yang hilang dan aset font yang tidak tersedia. Status RSVP/komentar dan fungsi interaktif belum dapat dinyatakan lulus sampai konfigurasi preview dan kontrak backend diselesaikan.
+
+
+## Pengujian ulang tema premium: Laras–Rafi (2 Januari 2027)
+
+- Pengujian dilakukan pada Chrome Android melalui ADB pada perangkat Samsung Galaxy A05.
+- Tombol **Buka Undangan** berhasil ditekan melalui input ADB; sampul tertutup dan konten undangan tampil.
+- Scroll dilakukan bertahap hingga posisi paling bawah: tinggi dokumen 9.491 px, viewport 770 px, 17 posisi scroll, posisi akhir 8.720 px.
+- 154 gambar dengan atribut `src` diperiksa; tidak ditemukan gambar rusak.
+- Satu error Console tercatat: HTTP 404 untuk `/config.json`. Ini konfigurasi preview yang belum tersedia, bukan aset khusus tema.
+- Tidak ada pengiriman RSVP, buku tamu, atau data hadiah.
+- Ditemukan kondisi `if (kadoWrapper)` yang selalu bernilai true karena `kadoWrapper` adalah objek jQuery, termasuk saat elemen tidak ditemukan. Pada tema ini jumlah `.kado-wrapper` adalah 0, sehingga polling hadiah setiap 500 ms berjalan tanpa pernah dibutuhkan.
+- Perbaikan pada `template/pernikahan/premium/laras-rafi/js/tema.js`: kondisi diubah menjadi `if (kadoWrapper.length)` agar polling hanya dibuat ketika wrapper memang tersedia.
+- Perubahan sudah ada di branch `main`. Saat verifikasi, preview masih menyajikan versi JavaScript lama; perilaku perbaikan di preview belum dapat dinyatakan lolos sampai file terbaru tersedia.
+- Pengujian navigasi, galeri, audio, dan formulir belum dianggap selesai.
