@@ -94,6 +94,10 @@ function pauseAudio() {
  // ==================== COUNTDOWN ====================
 function initCountdown(targetDate) {
   const countDownDate = new Date(targetDate).getTime();
+  if (!Number.isFinite(countDownDate)) {
+    console.warn("Tanggal countdown tidak valid:", targetDate);
+    return;
+  }
 
   const elDays = document.getElementById("days");
   const elHours = document.getElementById("hours");
