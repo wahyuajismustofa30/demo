@@ -2210,9 +2210,13 @@ $(window).on('beforeunload', function(){
 // Get Message
 window.addEventListener('message', function(event){
     // verify origin
-    if (extractMainDomain(event.origin) === extractMainDomain(this.window.location.origin)) {
-        
-        var action = event.data.action;
+    if (extractMainDomain(event.origin) !== extractMainDomain(window.location.origin)) return;
+    if (!event.data || typeof event.data !== "object" || Array.isArray(event.data)) return;
+
+    var action = event.data.action;
+    if (typeof action !== "string") return;
+
+    {
 
         // Customize Template
         if (action === "customizeTemplate" && event.data.customizeTemplate) {
@@ -2220,16 +2224,11 @@ window.addEventListener('message', function(event){
         }
 
         // Load Content
-        if (action === "loadContent" && typeof event.data.content !== 'undefined') {
-            var iframeDoc = event.target.document;
-            var content = event.data.content;
-
-            // Replace the iframe's content
-            iframeDoc.open();
-            iframeDoc.write(content);
-            iframeDoc.close();
+        if (action === "loadContent" && typeof event.data.content === "string") {
+            document.open();
+            document.write(event.data.content);
+            document.close();
         }
-
     }
 });
 
