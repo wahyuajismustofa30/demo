@@ -2,9 +2,10 @@
 
 - **Repository:** `wahyuajismustofa30/demo`
 - **Branch:** `main`
-- **Commit yang diaudit:** `f41d30202d6dd9191cbf31a6b672c8a65fbeb0f2`
+- **Commit audit statis awal:** `f41d30202d6dd9191cbf31a6b672c8a65fbeb0f2`
+- **Commit preview saat audit runtime:** `0e6895cfca89758f1c6a290e5ef3cb3d54ae5908`
 - **Tanggal audit:** 2 Januari 2027
-- **Jenis audit:** pemeriksaan statis seluruh halaman HTML; bukan pengujian browser.
+- **Jenis audit:** pemeriksaan statis seluruh halaman HTML dan pengujian runtime browser melalui Chrome Android + ADB.
 
 ## Ringkasan inventaris
 
@@ -68,9 +69,44 @@ Tidak ditemukan target lokal hilang pada halaman lain dari pemeriksaan atribut `
 - URL aset eksternal seperti gambar, font, CDN, dan layanan pihak ketiga.
 - Tampilan visual dan responsivitas 130 tema pada ponsel maupun desktop.
 - Fungsi audio, animasi, navigasi, formulir, RSVP, kalender, peta, dan tombol interaktif.
-- Console error dan network error saat tema dijalankan.
 
 Karena itu, hasil audit ini **belum dapat digunakan untuk menyatakan semua tema bebas error**.
+
+## Hasil audit runtime browser
+
+Pengujian dilakukan pada preview `https://demo.dekeku.my.id/` menggunakan Samsung Galaxy A05, Chrome 159.0.8154.112, ADB melalui Termux, dan Chrome DevTools Protocol.
+
+- Seluruh **130 URL tema** dari `data/produk.json` dibuka secara berurutan.
+- Tercatat **56 kejadian Console error/exception** dengan tiga jenis pesan unik.
+- Tercatat **223 respons HTTP berstatus 4xx/5xx**. Angka ini adalah jumlah kejadian respons, bukan jumlah file unik.
+- Tercatat **279 kejadian Network.loadingFailed**. Banyak di antaranya berstatus `net::ERR_ABORTED` karena halaman berikutnya dibuka sebelum semua request halaman sebelumnya selesai; angka ini tidak boleh dianggap sebagai 279 kerusakan server.
+
+### Error yang berhasil ditelusuri
+
+1. **Modul runtime undangan premium tidak ditemukan (404).**
+   - URL gagal: `/assets/js/undangan-dekeku.js`.
+   - Semua 13 halaman kategori pernikahan/premium mengimpor modul tersebut.
+   - Akibat lanjutannya, `assets/js/undangan-premium/template.js` mengakses `window.dekeku_tmp.set.undangan` pada baris pertama dan memunculkan TypeError: *Cannot read properties of undefined (reading 'set')*.
+   - Perlu memastikan file runtime yang benar dari repository sumber sebelum memulihkannya.
+
+2. **Data contoh tamu khitan tidak ditemukan (404).**
+   - URL gagal: `/assets/data/preview-tamu-khitan.json`.
+   - `assets/js/khitan-1.js` memanggil file tersebut saat inisialisasi.
+   - Seluruh 56 halaman kategori khitan/standar memuat `khitan-1.js`; kegagalan ini memunculkan Console error *Gagal mengambil data*.
+   - Perlu menambahkan data contoh yang sesuai struktur yang dibaca skrip, atau mengubah pemanggilan hanya setelah dipastikan kebutuhan preview-nya.
+
+3. **SyntaxError pada konfigurasi cover tema `aisyah-farhan`.**
+   - Lokasi: `template/pernikahan/premium/aisyah-farhan/index.html`, sekitar baris 1891–1892.
+   - String HTML untuk properti `desktop` dan `mobile` memiliki tanda kutip atribut `src` yang tidak di-escape sebelum atribut `alt`.
+   - Browser melaporkan *Uncaught SyntaxError: Unexpected identifier 'alt'*.
+   - Perbaikan perlu meng-escape tanda kutip di dalam string JavaScript tersebut.
+
+### Batas pengujian runtime
+
+- Pengujian mencatat `console.error`, exception JavaScript, kegagalan request, dan respons HTTP 4xx/5xx.
+- Navigasi dilakukan berurutan dengan jeda singkat; request yang terpotong saat berpindah tema dicatat terpisah dan tidak langsung dianggap sebagai error aset.
+- Interaksi formulir, pengiriman RSVP, transaksi, audio, dan tombol eksternal tidak dijalankan.
+- Tidak ada file kode website yang diubah selama audit ini.
 
 ## Rekomendasi tindak lanjut
 
