@@ -20,11 +20,12 @@ export async function handleGithubPostFormSubmit(form) {
         body: JSON.stringify({ detailFile:fileKey, newData: data })
       });
 
-    const resJson = await res.json();
+    const resJson = await res.json().catch(() => ({}));
 
     if (res.ok) {
       _dekeku.function.showAlert("Data Berhasil Dikirim", "success");
-      let file = _dekeku.daftarJson.filter(item => item.file === fileKey)[0];
+      let file = _dekeku.daftarJson.find(item => item.file === fileKey);
+      if (!file) throw new Error("Konfigurasi data tidak ditemukan: " + fileKey);
       let setItem = _dekeku.function.setDataJson(file,resJson.data);
         if (setItem){
           _dekeku.proxy.saveDekeku.value = true;
@@ -37,6 +38,7 @@ export async function handleGithubPostFormSubmit(form) {
     }
   } catch (err) {
     console.error("Error handleGithubPostFormSubmit:", err);
+    _dekeku.function.showAlert(err.message || "Gagal mengirim data", "error");
   }
 }
 
@@ -66,7 +68,8 @@ export async function handleGithubUpdateFormSubmit(form) {
     const resJson = await res.json();
     if (res.ok) {
       _dekeku.function.showAlert("Data Berhasil Dikirim", "success");
-      let file = _dekeku.daftarJson.filter(item => item.file === fileKey)[0];
+      let file = _dekeku.daftarJson.find(item => item.file === fileKey);
+      if (!file) throw new Error("Konfigurasi data tidak ditemukan: " + fileKey);
       let setItem = _dekeku.function.setDataJson(file,resJson.data);
       if (setItem){
         _dekeku.proxy.saveDekeku.value = true;
@@ -78,7 +81,8 @@ export async function handleGithubUpdateFormSubmit(form) {
       _dekeku.function.showAlert(resJson.message || "Gagal mengirim data", "error");
     }
   } catch (err) {
-    console.error("Error handleGithubPostFormSubmit:", err);
+    console.error("Error handleGithubUpdateFormSubmit:", err);
+    _dekeku.function.showAlert(err.message || "Gagal memperbarui data", "error");
   }
 }
 
@@ -199,7 +203,7 @@ function getDataForm(form) {
   const obj = {};
 
   for (const [rawKey, value] of fd.entries()) {
-    const field = form.querySelector(`[name="${rawKey}"]`);
+    const field = Array.from(form.elements).find(el => el.name === rawKey) || null;
     if (field && field.hasAttribute("data-ignore")) continue;
 
     if (field && field.dataset.type === "timestamp") {
@@ -228,7 +232,6 @@ function getDataForm(form) {
       obj[key] = [obj[key], value];
     }
 
-    resetFieldValue(field);
   }
 
   form.querySelectorAll("[name][data-required]").forEach(el => {
