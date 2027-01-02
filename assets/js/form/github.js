@@ -30,9 +30,10 @@ export async function handleGithubPostFormSubmit(form) {
         if (setItem){
           _dekeku.proxy.saveDekeku.value = true;
         }
-      if (form.dataset.dekeku_proxy){
-        _dekeku.proxy[file.nama].value = true
-      };
+      form.reset();
+      if (form.dataset.dekeku_proxy && _dekeku.proxy[file.nama]) {
+        _dekeku.proxy[file.nama].value = true;
+      }
     } else {
       _dekeku.function.showAlert(resJson.message || "Gagal mengirim data", "error");
     }
@@ -74,9 +75,10 @@ export async function handleGithubUpdateFormSubmit(form) {
       if (setItem){
         _dekeku.proxy.saveDekeku.value = true;
       }
-      if (form.dataset.dekeku_proxy){
-        _dekeku.proxy[file.nama].value = true
-      };
+      form.reset();
+      if (form.dataset.dekeku_proxy && _dekeku.proxy[file.nama]) {
+        _dekeku.proxy[file.nama].value = true;
+      }
     } else {
       _dekeku.function.showAlert(resJson.message || "Gagal mengirim data", "error");
     }
@@ -172,9 +174,10 @@ function validateRequiredField(form, field, rawKey, value) {
   let isEmpty = false;
 
   if (field.type === "checkbox") {
-    isEmpty = !field.checked;
+    const checked = Array.from(form.elements).some(el => el.name === rawKey && el.type === "checkbox" && el.checked);
+    isEmpty = !checked;
   } else if (field.type === "radio") {
-    const checked = form.querySelector(`[name="${rawKey}"]:checked`);
+    const checked = Array.from(form.elements).some(el => el.name === rawKey && el.type === "radio" && el.checked);
     isEmpty = !checked;
   } else {
     isEmpty = (value === "" || value === null);
