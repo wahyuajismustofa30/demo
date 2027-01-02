@@ -3,7 +3,10 @@ export async function localStorageFormHandler(form) {
   if (!form) return;
 
   const storageKey = form.dataset.nama || "tamuUndangan";
-  const scema = JSON.parse(form.dataset.scema || "{}");
+  let scema;
+  try { scema = JSON.parse(form.dataset.scema || "{}"); }
+  catch { return showAlert("Format skema form tidak valid", "error"); }
+  if (!scema || typeof scema !== "object" || Array.isArray(scema)) return showAlert("Skema form harus berupa object", "error");
   const proxy = form.dataset.dekeku_proxy;
 
   // Ambil data dari form
@@ -20,7 +23,10 @@ export async function localStorageFormHandler(form) {
   }
 
   // Ambil data lama
-  let data = JSON.parse(localStorage.getItem(storageKey)) || [];
+  let data;
+  try { data = JSON.parse(localStorage.getItem(storageKey) || "[]"); }
+  catch { return showAlert("Data tersimpan tidak valid dan tidak diubah", "error"); }
+  if (!Array.isArray(data)) return showAlert("Format data tersimpan tidak valid", "error");
 
   // Array keys
   const arrayKeys = Object.keys(scema).filter(k => scema[k] === "array");
@@ -48,9 +54,7 @@ export async function localStorageFormHandler(form) {
   });
 
   localStorage.setItem(storageKey, JSON.stringify(data));
-  if (proxy){
-	  _dekeku.proxy[proxy].value = true;
-  }
+  if (proxy && _dekeku.proxy?.[proxy]) _dekeku.proxy[proxy].value = true;
 
   if (typeof showAlert === "function") {
     showAlert("Berhasil menambahkan data!", "success");
