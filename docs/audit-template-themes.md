@@ -114,3 +114,27 @@ Pengujian dilakukan pada preview `https://demo.dekeku.my.id/` menggunakan Samsun
 2. Validasi CSS dan JavaScript, lalu uji seluruh tema di browser.
 3. Catat error runtime berdasarkan nama tema, file, gejala, dan langkah reproduksi.
 4. Jangan mengubah file template sebelum sumber error dan perbaikannya jelas.
+
+## Perbaikan error runtime — 2 Januari 2027
+
+Perbaikan diterapkan pada branch `main` dalam commit `e1d6ca42af02652d86950873fa6b89a97aaa0cfa`.
+
+1. **Runtime undangan premium**
+   - Menambahkan `assets/js/undangan-dekeku.js` dari repository sumber `wahyuajismustofa30/dekeku-undangan` branch `main`.
+   - SHA blob sama dengan sumber: `ea4a334a396c364e5ef518f8f68685dc0c706259`.
+   - Modul ini mengimpor core runtime dari CDN jsDelivr pada commit yang dipatok. Tidak ditemukan referensi Google Apps Script atau kredensial tertanam di file tersebut.
+2. **Data preview khitan**
+   - Menambahkan `assets/data/preview-tamu-khitan.json` dengan data contoh sintetis, bukan menyalin nama/isi dari data tamu sebelumnya.
+   - Bentuk data mengikuti pemanggilan `data.tamu` yang dibaca oleh `assets/js/khitan-1.js`.
+3. **SyntaxError Aisyah–Farhan**
+   - Memperbaiki escaping tanda kutip penutup atribut `src` pada string HTML cover desktop dan mobile di `template/pernikahan/premium/aisyah-farhan/index.html`.
+
+### Verifikasi setelah perbaikan
+
+- JSON preview: berhasil diparse.
+- `assets/js/khitan-1.js`: pemeriksaan sintaks berhasil.
+- `assets/js/undangan-premium/template.js`: pemeriksaan sintaks berhasil.
+- `assets/js/undangan-dekeku.js`: pemeriksaan sintaks berhasil setelah deklarasi import/export dinormalisasi untuk parser.
+- Inline script tema Aisyah–Farhan: pemeriksaan sintaks berhasil.
+- Pemeriksaan runtime browser ulang **belum dilakukan**. Reverse-agent Termux yang diperlukan untuk ADB sedang offline saat verifikasi ini, sehingga belum dapat dipastikan bahwa seluruh error Console dan HTTP 404 telah hilang di preview.
+
