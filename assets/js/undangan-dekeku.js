@@ -225,7 +225,7 @@ function renderKomentar() {
   
   const komentarList = dekeku.dataJson.pesan
     .map((tamu, idx) => ({...tamu, _idx: idx}))
-    .filter(tamu => tamu.pesan && tamu.pesan.trim() !== "")
+    .filter(tamu => typeof tamu.pesan === "string" && tamu.pesan.trim() !== "")
     .reverse();
   let loadedCount = 0;
   const batchSize = 5;
