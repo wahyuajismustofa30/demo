@@ -85,17 +85,19 @@ $(document).ready(function () {
                     $buttonWrap.addClass('show');
                 }
 
-                // Tentukan items yang sudah ditampilkan
+                // Tentukan berapa item yang sudah ditampilkan
                 var itemsToShow = 2;
 
                 // Tombol untuk menampilkan lebih banyak hadiah
                 $('#moreGifts').off('click').on('click', function () {
-                    var hiddenItems = $giftItem.filter(':hidden');
+                    var hiddenItems = $giftItem.filter(':hidden'); // Ambil item yang tersembunyi
 
                     if (hiddenItems.length > 0) {
-                        hiddenItems.slice(0, 2).fadeIn();
+                        hiddenItems.slice(0, 2).fadeIn(); // Tampilkan dua item berikutnya
+                        // Perbarui itemsToShow dengan dua item tambahan
                         itemsToShow += 2;
 
+                        // Jika semua item sudah ditampilkan, sembunyikan tombol
                         if (itemsToShow >= $giftItem.length) {
                             $(this).hide();
                         }
@@ -104,12 +106,13 @@ $(document).ready(function () {
 
                 // Toggle hadiah
                 $('#toggleWrap').off('click').on('click', function () {
-                    toggleGift();
+                    toggleGift(); // Fungsi toggle hadiah
                     $(this).toggleClass('active');
                 });
 
+                // Hentikan interval setelah elemen ditemukan
                 clearInterval(intervalId);
             }
-        }, 500);
+        }, 500); // Periksa setiap 500 milidetik
     }
 })
