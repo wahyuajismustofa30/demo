@@ -138,3 +138,40 @@ Perbaikan diterapkan pada branch `main` dalam commit `e1d6ca42af02652d86950873fa
 - Inline script tema Aisyah–Farhan: pemeriksaan sintaks berhasil.
 - Pemeriksaan runtime browser ulang **belum dilakukan**. Reverse-agent Termux yang diperlukan untuk ADB sedang offline saat verifikasi ini, sehingga belum dapat dipastikan bahwa seluruh error Console dan HTTP 404 telah hilang di preview.
 
+## Audit lanjutan JavaScript undangan — 2 Januari 2027
+
+### Temuan dan perbaikan
+
+Pemeriksaan lanjutan mencakup runtime bersama dan skrip tema pernikahan.
+
+1. **Entry point tema pernikahan standar**
+   - 61 halaman tema standar mengimpor `/assets/js/undangan-dekeku-standar.js`.
+   - File tersebut sekarang tersedia sebagai modul kompatibilitas yang mengekspor ulang `dekeku` dan `init` dari `undangan-dekeku.js`.
+   - Ekspor yang dibutuhkan sudah diverifikasi pada modul sumber.
+2. **Runtime undangan standar/premium**
+   - `assets/js/undangan-dekeku.js`: alert dibuat aman ketika elemen pendukung tidak ada, tanggal komentar invalid ditampilkan sebagai tanda strip, nilai dinamis pada atribut HTML di-escape, dan penghitung proses selalu dikurangi melalui `finally`.
+   - `assets/js/standar.js`: target smooth-scroll divalidasi, elemen alert dan YouTube diperiksa sebelum digunakan, serta countdown berhenti jika tanggal tidak valid.
+   - `assets/js/form/github.js`: kesalahan parsing respons JSON ditangani, konfigurasi data diperiksa sebelum menyatakan sukses, validasi checkbox/radio grup diperbaiki, dan formulir baru di-reset setelah server mengembalikan hasil sukses yang dapat diterapkan.
+   - `assets/js/form/localStorage.js`: skema dan data tersimpan divalidasi sebelum diproses.
+   - `assets/js/undangan-premium/template.js`: fungsi pengiriman dummy tidak lagi melaporkan sukses palsu; handler pesan memvalidasi bentuk data dan memastikan konten yang dimuat berupa string.
+3. **Komentar**
+   - Renderer komentar hanya memproses pesan bertipe string agar data yang tidak sesuai bentuk tidak menghentikan seluruh proses render.
+
+### Hasil uji statis dan jaringan
+
+- Pemeriksaan sintaks Node.js: **6/6 file runtime bersama lulus**.
+- Pemeriksaan sintaks Node.js: **15/15 file JavaScript khusus tema pernikahan lulus**.
+- Halaman contoh pernikahan standar dan premium: HTTP 200.
+- Runtime standar, runtime premium, handler form, dan stylesheet/skrip standar yang diperiksa: HTTP 200.
+- Modul core dari CDN jsDelivr yang diimpor runtime: HTTP 200.
+- URL entry point standar yang sebelumnya tercatat 404 kini mengembalikan HTTP 200 tanpa parameter tambahan; cache negatif sementara sudah tidak terlihat pada pemeriksaan terakhir.
+
+### Batasan dan pekerjaan tersisa
+
+- Pengujian Console browser dan interaksi nyata pada 74 halaman pernikahan belum dijalankan. Perangkat Termux yang terhubung menyediakan Node.js dan akses jaringan, tetapi tidak menyediakan executable Chromium; browser terhubung juga tidak tersedia untuk sesi pengujian ini.
+- Sintaks lulus tidak membuktikan seluruh handler bekerja pada DOM setiap tema.
+- Backend pengiriman RSVP/komentar belum dinyatakan siap. Kontrak API yang cocok untuk seluruh operasi template belum diverifikasi. Pada runtime premium lama, pengiriman tetap dinyatakan belum tersedia dan tidak boleh dianggap tersimpan.
+- Validasi origin pada listener `postMessage` premium masih menggunakan pemeriksaan domain utama yang mengizinkan subdomain terkait. Daftar origin pengirim yang sah belum ditemukan di repository, sehingga pembatasan lebih ketat belum diterapkan. Pemakaian `document.write` masih perlu ditinjau setelah asal pesan yang benar dipastikan.
+- Pengujian visual, responsivitas, audio, RSVP, komentar, dan pengiriman ke backend masih tertunda.
+
+**Kesimpulan:** temuan sintaks pada file runtime dan tema yang diuji telah bersih. Status seluruh 74 halaman belum dapat dinyatakan bebas error sampai pengujian browser dan kontrak backend diselesaikan.
