@@ -1,10 +1,9 @@
 let settingUndangan = window.dekeku_tmp.set.undangan
 // Dummy postData untuk menghindari error ReferenceError jika tidak ada implementasi asli
 function postData(data, onSuccess, onError, beforeSend) {
-    if (typeof beforeSend === 'function') beforeSend();
-    // Simulasikan response kosong
-    if (typeof onSuccess === 'function') onSuccess({});
-    // Tidak pernah error
+    const error = new Error("Pengiriman data belum tersedia pada template ini.");
+    if (typeof onError === "function") onError(error);
+    else console.warn(error.message);
 }
 /* 
     ++++++++++ ATTENTION!!! ++++++++++
