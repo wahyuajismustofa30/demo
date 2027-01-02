@@ -68,7 +68,7 @@ $(document).ready(function () {
     init_love_story();
 
     var kadoWrapper = $('.kado-wrapper');
-    if (kadoWrapper) {
+    if (kadoWrapper.length) {
         var intervalId = setInterval(function () {
             var $gifts_wrap = $('.hadiah-wrap');
             var $giftItem = $gifts_wrap.find('.hadiah-card-wrap');
@@ -85,20 +85,17 @@ $(document).ready(function () {
                     $buttonWrap.addClass('show');
                 }
 
-                // Tentukan berapa item yang sudah ditampilkan
+                // Tentukan items yang sudah ditampilkan
                 var itemsToShow = 2;
 
                 // Tombol untuk menampilkan lebih banyak hadiah
                 $('#moreGifts').off('click').on('click', function () {
-                    var hiddenItems = $giftItem.filter(':hidden'); // Ambil item yang tersembunyi
+                    var hiddenItems = $giftItem.filter(':hidden');
 
                     if (hiddenItems.length > 0) {
-                        hiddenItems.slice(0, 2).fadeIn(); // Tampilkan dua item berikutnya
-
-                        // Perbarui itemsToShow dengan dua item tambahan
+                        hiddenItems.slice(0, 2).fadeIn();
                         itemsToShow += 2;
 
-                        // Jika semua item sudah ditampilkan, sembunyikan tombol
                         if (itemsToShow >= $giftItem.length) {
                             $(this).hide();
                         }
@@ -107,13 +104,12 @@ $(document).ready(function () {
 
                 // Toggle hadiah
                 $('#toggleWrap').off('click').on('click', function () {
-                    toggleGift(); // Fungsi toggle hadiah
+                    toggleGift();
                     $(this).toggleClass('active');
                 });
 
-                // Hentikan interval setelah elemen ditemukan
                 clearInterval(intervalId);
             }
-        }, 500); // Periksa setiap 500 milidetik
+        }, 500);
     }
 })
