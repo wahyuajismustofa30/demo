@@ -217,3 +217,19 @@ Pengujian lanjutan dilakukan melalui Chrome Android 159.0.8154.112 pada Samsung 
 - Perbaikan pada `template/pernikahan/premium/laras-rafi/js/tema.js`: kondisi diubah menjadi `if (kadoWrapper.length)` agar polling hanya dibuat ketika wrapper memang tersedia.
 - Perubahan sudah ada di branch `main`. Saat verifikasi, preview masih menyajikan versi JavaScript lama; perilaku perbaikan di preview belum dapat dinyatakan lolos sampai file terbaru tersedia.
 - Pengujian navigasi, galeri, audio, dan formulir belum dianggap selesai.
+## Verifikasi lanjutan preview Laras–Rafi (2 Januari 2027)
+
+Pemeriksaan dilakukan kembali setelah GitHub Pages menyelesaikan deployment commit terbaru.
+
+- Preview kini menyajikan file tema dengan kondisi `if (kadoWrapper.length)`. Pemeriksaan sintaks JavaScript menggunakan Node.js lulus.
+- Halaman merespons HTTP 200. Tombol pembuka undangan berhasil dijalankan; fungsi `startTheJourney()` menutup dan menghapus lapisan top cover.
+- Scroll ulang menggunakan perilaku instan karena scroll default halaman memakai animasi smooth. Pengujian mencapai posisi bawah 8.850 px dari tinggi dokumen 9.346 px, dengan 23 posisi scroll yang teramati.
+- Ada 155 elemen gambar. Satu elemen adalah placeholder logo dengan atribut `src` kosong; 154 gambar lainnya tidak menunjukkan kegagalan pemuatan.
+- Galeri foto berhasil dibuka melalui LightGallery dan ditutup kembali. Gambar pertama yang diuji tampil pada modal.
+- Runtime audio memiliki konfigurasi sumber Jukehost dan membuat objek audio. Namun, pada saat pemeriksaan audio berada dalam keadaan paused; uji ini belum membuktikan musik benar-benar terdengar pada perangkat. Status audio belum dinyatakan lulus atau gagal.
+- Ditemukan dua formulir: `weddingGiftForm` dan `weddingWishForm`. Tidak ditemukan formulir RSVP terpisah. Tidak ada formulir yang dikirim.
+- Tombol komentar lanjutan memakai `data-template` kosong. Runtime `postData()` yang tersedia merupakan stub yang tidak mengirim data, sehingga buku tamu belum dapat dianggap terhubung ke backend.
+- Pemeriksaan ulang tetap menemukan HTTP 404 untuk `/config.json`. Pada percobaan navigasi ulang berikutnya, Chrome juga melaporkan kegagalan DNS sementara; tidak ada exception JavaScript yang tertangkap pada interval pengamatan.
+- Tidak ada perubahan kode tambahan pada tema ini dalam pemeriksaan lanjutan. Perbaikan polling hadiah tetap terpasang pada branch `main`.
+
+**Status Laras–Rafi:** perbaikan polling dan galeri terverifikasi; scroll sampai akhir terverifikasi. Musik, buku tamu/backend, konfigurasi preview, dan uji formulir tetap menjadi pekerjaan tertunda. Tema lain belum mulai diperiksa.
