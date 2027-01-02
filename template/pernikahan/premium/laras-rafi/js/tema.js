@@ -94,6 +94,7 @@ $(document).ready(function () {
 
                     if (hiddenItems.length > 0) {
                         hiddenItems.slice(0, 2).fadeIn(); // Tampilkan dua item berikutnya
+
                         // Perbarui itemsToShow dengan dua item tambahan
                         itemsToShow += 2;
 
