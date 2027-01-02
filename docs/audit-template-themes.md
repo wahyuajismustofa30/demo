@@ -175,3 +175,31 @@ Pemeriksaan lanjutan mencakup runtime bersama dan skrip tema pernikahan.
 - Pengujian visual, responsivitas, audio, RSVP, komentar, dan pengiriman ke backend masih tertunda.
 
 **Kesimpulan:** temuan sintaks pada file runtime dan tema yang diuji telah bersih. Status seluruh 74 halaman belum dapat dinyatakan bebas error sampai pengujian browser dan kontrak backend diselesaikan.
+
+## Pembaruan audit runtime browser — 2 Januari 2027
+
+Pengujian lanjutan dilakukan melalui Chrome Android 159.0.8154.112 pada Samsung Galaxy A05, menggunakan ADB dan Chrome DevTools Protocol. Seluruh 74 halaman undangan pernikahan dibuka dalam beberapa batch: 13 premium dan 61 standar. Setiap halaman diamati untuk Console error, exception JavaScript, dan respons HTTP gagal. Pengamatan singkat per halaman ini bukan pengujian network-idle atau uji interaksi penuh.
+
+### Temuan baru
+
+1. **Konfigurasi preview tidak tersedia**
+   - `https://demo.dekeku.my.id/config.json` mengembalikan HTTP 404; `config.json` juga tidak ada pada branch `main`.
+   - Runtime core yang dipakai dari CDN, `assets/js/core/initConfig.js`, mengembalikan `null` ketika konfigurasi tidak ditemukan.
+   - `assets/js/core/gtag.js` kemudian membaca `_dekeku.repo.googleAnalitik` tanpa memeriksa apakah `_dekeku.repo` bernilai `null`.
+   - Console menampilkan `Cannot read properties of null (reading 'googleAnalitik')` pada tema premium dan standar. Ini satu akar masalah konfigurasi bersama, bukan 74 bug tema yang berbeda.
+   - Karena error terjadi pada pemanggilan `initDekeku()`, proses inisialisasi lanjutan undangan dapat terhenti sebelum data seller, RSVP, dan komentar selesai disiapkan.
+
+2. **Font Graphik tidak tersedia**
+   - Request untuk `assets/fonts/graphik-medium.woff2`, `graphik-regular.woff2`, dan `graphik-semibold.woff2` mengembalikan HTTP 404.
+   - Varian `.woff` dan `.ttf` juga tercatat gagal pada sebagian halaman.
+   - Direktori `assets/fonts/` tidak ditemukan pada repository demo maupun repository sumber `dekeku` yang diperiksa.
+   - Ini masalah aset bersama, bukan kesalahan fungsi JavaScript.
+
+### Batasan dan keputusan keamanan
+
+- Semua 74 URL berhasil dikunjungi melalui Chrome dalam batch. Pengujian satu proses panjang terhenti saat proses Chrome berakhir; pengujian dilanjutkan per batch dan tab katalog dipulihkan setelahnya.
+- Uji interaksi RSVP, komentar, dan pengiriman data **tidak dijalankan**. Kontrak backend pengiriman belum diverifikasi, sehingga tidak ada pengiriman atau perubahan data yang dicoba.
+- `config.json` belum ditambahkan. Menambahkannya dapat mengaktifkan pemuatan data dan jalur pengiriman formulir; konfigurasi serta kontrak API perlu dipastikan lebih dulu agar preview tidak tersambung ke penyimpanan yang salah.
+- Tidak ada file website yang diubah dalam sesi audit browser ini.
+
+**Kesimpulan:** 74 halaman pernikahan telah dikunjungi dan diperiksa melalui browser. Temuan runtime utama saat ini adalah konfigurasi preview yang hilang dan aset font yang tidak tersedia. Status RSVP/komentar dan fungsi interaktif belum dapat dinyatakan lulus sampai konfigurasi preview dan kontrak backend diselesaikan.
